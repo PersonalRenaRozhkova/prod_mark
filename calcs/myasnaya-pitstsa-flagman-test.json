@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "savedAt": "2026-12-17T13:00:00.000Z",
+  "candidate": {
+    "id": "meat",
+    "name": "Мясная пицца-флагман (тест)",
+    "type": "extension",
+    "category": "pizza",
+    "marketing": false,
+    "brand": 0,
+    "ops": 1,
+    "belief": "",
+    "note": "",
+    "price": 899,
+    "vat": 22,
+    "pack": 25,
+    "laborRate": 420,
+    "royalty": 5,
+    "mfee": 0,
+    "upo": 1.05,
+    "peak": 1.6,
+    "decay": 2,
+    "horizon": 12,
+    "trialT": 20,
+    "repeatQ": 25,
+    "food": {
+      "P": 300,
+      "B": 280,
+      "O": 265
+    },
+    "labor": {
+      "P": 10,
+      "B": 5,
+      "O": 0
+    },
+    "writeoff": {
+      "P": 4,
+      "B": 3,
+      "O": 2
+    },
+    "rating": {
+      "P": 2.5,
+      "B": 4,
+      "O": 6
+    },
+    "a": {
+      "P": 5,
+      "B": 10,
+      "O": 15
+    },
+    "f": {
+      "P": 2,
+      "B": 4,
+      "O": 6
+    },
+    "subs": [
+      {
+        "name": "Другие мясные пиццы",
+        "share": 60,
+        "price": 799,
+        "margin": 400,
+        "ratio": 1
+      },
+      {
+        "name": "Прочие пиццы",
+        "share": 40,
+        "price": 749,
+        "margin": 380,
+        "ratio": 1
+      }
+    ],
+    "basketRev": 400,
+    "basketM": 150,
+    "orderCost": 120,
+    "fixedPizzeria": 5000,
+    "equipment": 0,
+    "central": 1500000,
+    "lot": 0,
+    "shelf": 0,
+    "exitCost": 2000,
+    "fA": {
+      "type": false,
+      "mkt": true,
+      "cat": true
+    }
+  },
+  "net": {
+    "clusters": [
+      {
+        "name": "Малые",
+        "n": 150,
+        "orders": 2500
+      },
+      {
+        "name": "Средние",
+        "n": 350,
+        "orders": 5000
+      },
+      {
+        "name": "Крупные",
+        "n": 150,
+        "orders": 9000
+      }
+    ]
+  }
+}

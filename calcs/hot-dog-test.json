@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "savedAt": "2026-12-17T13:00:00.000Z",
+  "candidate": {
+    "id": "hotdog",
+    "name": "Хот-дог (тест)",
+    "type": "new_category",
+    "category": "hotdog",
+    "marketing": false,
+    "brand": 2,
+    "ops": 2,
+    "belief": "",
+    "note": "",
+    "price": 189,
+    "vat": 22,
+    "pack": 6,
+    "laborRate": 420,
+    "royalty": 5,
+    "mfee": 0,
+    "upo": 1.4,
+    "peak": 1.8,
+    "decay": 3,
+    "horizon": 12,
+    "trialT": 12,
+    "repeatQ": 30,
+    "food": {
+      "P": 55,
+      "B": 48,
+      "O": 42
+    },
+    "labor": {
+      "P": 40,
+      "B": 30,
+      "O": 20
+    },
+    "writeoff": {
+      "P": 6,
+      "B": 4,
+      "O": 3
+    },
+    "rating": {
+      "P": 1,
+      "B": 2,
+      "O": 3.5
+    },
+    "a": {
+      "P": 25,
+      "B": 40,
+      "O": 55
+    },
+    "f": {
+      "P": 2,
+      "B": 5,
+      "O": 10
+    },
+    "subs": [
+      {
+        "name": "Додстер",
+        "share": 45,
+        "price": 219,
+        "margin": 110,
+        "ratio": 1
+      },
+      {
+        "name": "Закуски",
+        "share": 35,
+        "price": 199,
+        "margin": 105,
+        "ratio": 1
+      },
+      {
+        "name": "Маленькая пицца",
+        "share": 20,
+        "price": 499,
+        "margin": 230,
+        "ratio": 2
+      }
+    ],
+    "basketRev": 900,
+    "basketM": 330,
+    "orderCost": 120,
+    "fixedPizzeria": 15000,
+    "equipment": 0,
+    "central": 3500000,
+    "lot": 200,
+    "shelf": 6,
+    "exitCost": 8000,
+    "fA": {
+      "type": true,
+      "mkt": true,
+      "cat": false
+    }
+  },
+  "net": {
+    "clusters": [
+      {
+        "name": "Малые",
+        "n": 150,
+        "orders": 2500
+      },
+      {
+        "name": "Средние",
+        "n": 350,
+        "orders": 5000
+      },
+      {
+        "name": "Крупные",
+        "n": 150,
+        "orders": 9000
+      }
+    ]
+  }
+}
