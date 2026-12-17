@@ -1,5 +1,5 @@
 {
-  "schema": 2,
+  "schema": 3,
   "savedAt": "2026-12-17T13:00:00.000Z",
   "candidate": {
     "name": "Мясная пицца-флагман (тест)",
@@ -7,31 +7,18 @@
     "category": "pizza",
     "marketing": false,
     "brand": 0,
-    "ops": 1,
-    "belief": "",
     "note": "",
     "price": 899,
     "vat": 22,
     "pack": 25,
-    "laborRate": 420,
-    "royalty": 5,
-    "mfee": 0,
     "upo": 1.05,
     "peak": 1.6,
     "decay": 2,
     "horizon": 12,
     "trialT": 20,
     "repeatQ": 25,
-    "food": {
-      "P": 300,
-      "B": 280,
-      "O": 265
-    },
-    "labor": {
-      "P": 10,
-      "B": 5,
-      "O": 0
-    },
+    "food": 280,
+    "labor": 5,
     "writeoff": {
       "P": 4,
       "B": 3,
@@ -68,9 +55,6 @@
         "ratio": 1
       }
     ],
-    "basketRev": 400,
-    "basketM": 150,
-    "orderCost": 120,
     "fixedPizzeria": 5000,
     "equipment": 0,
     "central": 1500000,
@@ -85,6 +69,8 @@
     "count": 3,
     "app": false,
     "unk": {},
-    "appCost": ""
+    "appCost": "",
+    "categoryNew": "",
+    "scen": "B"
   }
 }

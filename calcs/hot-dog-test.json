@@ -1,37 +1,24 @@
 {
-  "schema": 2,
+  "schema": 3,
   "savedAt": "2026-12-17T13:00:00.000Z",
   "candidate": {
     "name": "Хот-дог (тест)",
     "type": "new_category",
-    "category": "hotdog",
+    "category": "__new",
     "marketing": false,
     "brand": 2,
-    "ops": 2,
-    "belief": "",
     "note": "",
     "price": 189,
     "vat": 22,
     "pack": 6,
-    "laborRate": 420,
-    "royalty": 5,
-    "mfee": 0,
     "upo": 1.4,
     "peak": 1.8,
     "decay": 3,
     "horizon": 12,
     "trialT": 12,
     "repeatQ": 30,
-    "food": {
-      "P": 55,
-      "B": 48,
-      "O": 42
-    },
-    "labor": {
-      "P": 40,
-      "B": 30,
-      "O": 20
-    },
+    "food": 48,
+    "labor": 30,
     "writeoff": {
       "P": 6,
       "B": 4,
@@ -75,9 +62,6 @@
         "ratio": 2
       }
     ],
-    "basketRev": 900,
-    "basketM": 330,
-    "orderCost": 120,
     "fixedPizzeria": 15000,
     "equipment": 0,
     "central": 3500000,
@@ -92,6 +76,8 @@
     "count": 3,
     "app": false,
     "unk": {},
-    "appCost": ""
+    "appCost": "",
+    "categoryNew": "Хот-доги",
+    "scen": "B"
   }
 }
