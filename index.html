@@ -4,688 +4,807 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Пороги запуска новинок</title>
-<meta name="claude:search" content="Калькулятор порогов окупаемости для запуска новых продуктов в меню сети пиццерий. Вводятся цена, себестоимость, диапазоны спроса и доли замещения, страница считает экономику франчайзи и управляющей компании по сценариям, порог безубыточности и сравнивает его с базой прошлых запусков. Есть сравнение кандидатов, тепловая карта и описание методики. Похоже на финансовую модель или unit-экономику запуска.">
+<meta name="claude:search" content="Калькулятор порогов окупаемости для запуска новых продуктов в меню сети пиццерий, в тёмной теме с оранжевым акцентом и вертикальным меню слева. На вкладках: калькулятор с подсказками и отметкой «не знаем», список сохранённых расчётов с результатами по сценариям, база прошлых запусков, базовые значения и методика. Похоже на финансовую модель или unit-экономику запуска.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f5f6fb,#080c1c);--card:light-dark(#fff,#111833);--ink:light-dark(#0b1433,#e6eaff);--mut:light-dark(#5a6386,#97a1c8);--line:light-dark(#dde1ef,#222b4d);--navy:#0b1433;--acc:#e8452c;--blue:#3b4fd8;--good:light-dark(#1b8f86,#4fc1c6);--bad:light-dark(#d23a22,#ff7a5c);--sun:#f7e463}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#121212;--side:#0a0a0a;--card:#1c1c1e;--card2:#26262a;--line:#313136;--ink:#f4f4f5;--mut:#a3a3ad;--acc:#ff6900;--acc2:#ff8a3d;--good:#4fd283;--bad:#ff5d50;--warn:#ffc94d}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
-h2{font-size:clamp(26px,4vw,36px);font-weight:800}h3{font-size:18px;font-weight:600}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
-button,input,select{font:inherit;color:inherit}
-input,select{font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-height:40px}
-input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-button{cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:8px 16px;min-height:44px}
-.mut{color:var(--mut)}.small{font-size:13px}
-.good{color:var(--good)}.bad{color:var(--bad)}
-table{border-collapse:collapse;width:100%}td{font-variant-numeric:tabular-nums}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--mut);font-size:14px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:700}h1{font-size:clamp(28px,4vw,40px);font-weight:800}h2{font-size:22px}h3{font-size:18px;font-weight:500}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;width:100%;min-height:44px}
+input:disabled{opacity:.45}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+button{cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--card2);padding:9px 18px;min-height:44px;font-weight:500}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+button.pri:hover{background:var(--acc2)}button.sm{min-height:36px;padding:5px 12px;font-size:14px}
+a{color:var(--acc2)}code{overflow-wrap:anywhere;background:var(--card2);padding:1px 6px;border-radius:6px;font-size:14px}
+.mut{color:var(--mut)}.small{font-size:13px}.good{color:var(--good)}.bad{color:var(--bad)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}td{font-variant-numeric:tabular-nums}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--card2);color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
 <style>
-.top{background:var(--navy);color:#e6eaff;padding:28px 0 22px}
-.top h1{font-size:clamp(32px,5vw,50px);font-weight:800;color:#fff}
-.top p{max-width:70ch;margin:10px 0 0;color:#b9c2ea}
-.nav{display:flex;gap:6px;flex-wrap:nowrap;margin-top:18px}
-.nav a{flex:none;color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid #2c3870;font-size:15px}
-.nav a:hover{background:#18224d}
-.cands{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px}
-.cands button{background:#16204a;border-color:#2c3870;color:#e6eaff}
-.cands button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
-.cands .ghost{background:none}
-@media(min-width:900px){.top-sticky{position:sticky;top:0;z-index:5}}
+.app{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);border-bottom:1px solid var(--line);padding:12px 14px;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.brand i{width:30px;height:30px;border-radius:10px;background:var(--acc);display:grid;place-items:center;font-style:normal;color:#fff;font-size:16px}
+.nav{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
+.nav button{flex:none;border:0;background:none;border-radius:12px;text-align:left;color:var(--mut);padding:9px 12px}
+.nav button:hover{background:var(--card);color:var(--ink)}
+.nav button.on{background:var(--card2);color:var(--ink);box-shadow:inset 3px 0 0 var(--acc)}
+.nav .t{font-size:11px;color:var(--mut);margin-left:4px}
+.main{padding:24px clamp(14px,3vw,36px) 60px;max-width:1480px;width:100%}
+@media(min-width:900px){.app{grid-template-columns:236px minmax(0,1fr)}.side{height:100vh;border-bottom:0;border-right:1px solid var(--line);padding:22px 14px}.nav{flex-direction:column;margin-top:26px;overflow:visible}.nav button{width:100%}}
+.view{display:none}.view.on{display:block}
+.vhead{display:flex;gap:12px;flex-wrap:wrap;align-items:end;justify-content:space-between;margin-bottom:18px}
+.vhead p{margin:6px 0 0;max-width:70ch}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
 </style>
-<header class="top">
-  <div class="wrap">
-    <h1>Пороги запуска новинок</h1>
-    <p>Калькулятор отвечает не на вопрос «сколько продадим», а на вопрос «сколько нужно продать и откуда должны прийти продажи, чтобы запуск окупился», и сверяет этот порог с прошлыми запусками.</p>
-    <nav class="nav scroll" aria-label="Разделы">
-      <a href="#calc">Калькулятор</a><a href="#saved">Сохранённые расчёты</a><a href="#compare">Сравнение кандидатов</a><a href="#base">База запусков</a><a href="#method">Методика</a>
-    </nav>
-    <div class="cands" id="cands" aria-label="Кандидаты"></div>
+<div class="app">
+<aside class="side">
+  <div class="brand"><i>₽</i>Пороги запусков</div>
+  <nav class="nav" id="nav" aria-label="Разделы">
+    <button type="button" data-go="calc">Калькулятор</button>
+    <button type="button" data-go="saved">Расчёты</button>
+    <button type="button" data-go="base">База запусков<span class="t">тест</span></button>
+    <button type="button" data-go="defaults">Базовые значения<span class="t">тест</span></button>
+    <button type="button" data-go="method">Методика</button>
+    <button type="button" data-go="access">Доступ к Git</button>
+  </nav>
+</aside>
+<main class="main">
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:1250px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}.res{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding-right:4px}}
+.grp{margin-bottom:14px}
+.grp>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:19px;font-weight:700}
+.grp>summary::after{content:"+";color:var(--acc);font-size:24px}.grp[open]>summary::after{content:"−"}
+.grp .intro{color:var(--mut);margin:4px 0 12px;font-size:15px}
+.fld{padding:12px 0;border-top:1px solid var(--line)}
+.fld:first-of-type{border-top:0}
+.fld .l{font-weight:500}.fld .u{color:var(--mut);font-weight:400;font-size:14px}
+.fld .h{color:var(--mut);font-size:14px;margin:2px 0 8px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trio span{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+.unk{display:inline-flex;gap:8px;align-items:center;margin-top:8px;font-size:14px;color:var(--mut);cursor:pointer;min-height:32px}
+.unk input{width:18px;min-height:18px;accent-color:var(--acc)}
+.chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:44px;padding:6px 0}.chk input{width:20px;min-height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.types label{display:block;border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;background:var(--card2)}
+.types input{position:absolute;opacity:0}
+.types label:has(input:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.types b{display:block;font-weight:500}.types span{font-size:13px;color:var(--mut)}
+.subs td,.subs th{padding:4px;border:0}.subs input{padding:6px 8px;min-height:40px}.subs td:first-child{min-width:130px}
+.cpill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--card2);font-weight:500}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+</style>
+<section class="view" id="v-calc">
+  <div class="vhead">
+    <div><h1 id="calc-title">Новый расчёт</h1><p class="mut" id="calc-sub">Заполните поля слева — расчёт справа обновляется сразу. Если значение неизвестно, отметьте «Не знаем»: подставится базовое.</p></div>
+    <div class="btns"><button type="button" id="b-new">Очистить</button><button type="button" class="pri" id="b-save">Сохранить</button></div>
   </div>
-</header>
-
-<style>
-.calc{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 0 40px}
-@media(min-width:1000px){.calc{grid-template-columns:minmax(0,430px) minmax(0,1fr)}.res{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}}
-.inputs details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
-.inputs summary{cursor:pointer;padding:14px 16px;font-family:"Red Hat Display",system-ui,sans-serif;font-weight:600;font-size:17px;min-height:44px}
-.grp{padding:0 16px 14px;display:grid;gap:12px}
-.fld label{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
-.fld .u{font-weight:400;color:var(--mut)}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.trio span{display:block;font-size:13px;color:var(--mut);margin-bottom:2px}
-.hint{font-size:13px;color:var(--mut);margin-top:3px}
-.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;min-height:22px}
-.subs td,.subs th{padding:4px;border:0}.subs input{padding:6px;min-height:38px}
-.subs td:first-child input{min-width:110px}
-.cpill{display:inline-block;padding:2px 10px;border-radius:999px;background:light-dark(#eef1fb,#1a2347);font-size:14px}
-</style>
-<section id="calc" class="wrap calc">
-  <div class="inputs" id="inputs"></div>
-  <div class="res" id="res"></div>
-</section>
-
-<style>
-.band{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:40px 0}
-.band h2{margin-bottom:8px}
-.band .lead{max-width:75ch;margin:0 0 18px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-.filters select{width:auto}
-.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:light-dark(#eef1fb,#1a2347);color:var(--mut)}
-.belief{display:flex;gap:6px;flex-wrap:wrap}
-</style>
-
-<style>
-.repo-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:12px 0}
-.repo-row .fld{flex:1 1 220px}
-.repo-row label{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
-.status{min-height:24px;margin:8px 0;font-size:15px}
-.hist{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
-.btn-acc{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
-.filebtn{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;background:var(--card)}
-.filebtn input{display:none}
-</style>
-<section id="saved" class="band">
-  <div class="wrap">
-    <h2>Сохранённые расчёты</h2>
-    <p class="lead mut">Каждый расчёт — отдельный файл <code>calcs/*.json</code> в репозитории. Каждое сохранение — коммит, поэтому по любому расчёту видно, кто, когда и что поменял. Открыть можно любой расчёт и любую его прошлую версию.</p>
-    <p class="small mut" id="repo-note"></p>
-    <details>
-      <summary style="cursor:pointer;min-height:44px;padding:10px 0;font-weight:500">Настройки репозитория и доступа</summary>
-      <div class="repo-row">
-        <div class="fld"><label for="gh-owner">Владелец</label><input id="gh-owner"></div>
-        <div class="fld"><label for="gh-repo">Репозиторий</label><input id="gh-repo"></div>
-        <div class="fld"><label for="gh-branch">Ветка</label><input id="gh-branch"></div>
-      </div>
-      <div class="repo-row">
-        <div class="fld"><label for="gh-token">Личный токен GitHub (нужен только для сохранения)</label><input id="gh-token" type="password" autocomplete="off"></div>
-      </div>
-      <p class="small mut">Токен создаётся в GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens. Доступ только к этому репозиторию, право Contents: Read and write. Токен хранится только в этом браузере и уходит только в api.github.com. Коммиты будут подписаны вашим аккаунтом GitHub.</p>
-    </details>
-    <div class="repo-row">
-      <div class="fld"><label for="gh-msg">Что поменяли (сообщение коммита)</label><input id="gh-msg" placeholder="Например: обновили себестоимость сосиски от поставщика"></div>
-      <button type="button" id="gh-save" class="btn-acc">Сохранить текущий расчёт</button>
-    </div>
-    <div class="repo-row" style="margin-top:0">
-      <button type="button" id="gh-list">Обновить список</button>
-      <button type="button" id="js-down">Скачать JSON</button>
-      <label class="filebtn">Открыть JSON-файл<input type="file" id="js-up" accept=".json,application/json"></label>
-    </div>
-    <div class="status" id="gh-status" role="status"></div>
-    <div class="scroll" id="gh-files"></div>
-    <div id="gh-hist"></div>
-  </div>
-</section>
-<section id="compare" class="band">
-  <div class="wrap">
-    <h2>Сравнение кандидатов</h2>
-    <p class="lead mut">Все кандидаты на одной линейке: базовый сценарий, порог, доля похожих прошлых запусков, которые этот порог прошли, и ответ экспертов, в какой сценарий они верят.</p>
-    <div class="scroll" id="cmp"></div>
+  <div class="calc">
+    <div id="inputs"></div>
+    <div class="res" id="res"></div>
   </div>
 </section>
 
-<section id="base" class="wrap" style="padding:40px 20px">
-  <h2>База прошлых запусков</h2>
-  <p class="lead mut" style="max-width:75ch">Одна строка — один прошлый запуск. Данные ниже выдуманы для прототипа, они лежат в файле <code>data/launches.js</code>; заменить их реальной выгрузкой можно, не трогая страницу.</p>
-  <div class="filters">
-    <select id="bf-type" aria-label="Тип"><option value="">Все типы</option></select>
-    <select id="bf-cat" aria-label="Категория"><option value="">Все категории</option></select>
-    <select id="bf-mkt" aria-label="Реклама"><option value="">С рекламой и без</option><option value="1">С рекламой</option><option value="0">Без рекламы</option></select>
+<style>
+.seg{display:inline-flex;background:var(--card2);border-radius:999px;padding:3px;gap:2px;border:1px solid var(--line)}
+.seg button{border:0;background:none;min-height:38px;padding:6px 14px;color:var(--mut)}
+.seg button.on{background:var(--acc);color:#fff;font-weight:700}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar input{max-width:320px}
+.src{font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.src.local{border-color:var(--warn);color:var(--warn)}
+.acts{display:flex;gap:6px;flex-wrap:nowrap;justify-content:flex-end}.acts .lnk{border:0;background:none;color:var(--mut);padding:5px 8px}.acts .lnk:hover{color:var(--ink)}
+#list table{min-width:1060px}#list td:first-child{min-width:240px}.tag{white-space:nowrap}
+</style>
+<section class="view" id="v-saved">
+  <div class="vhead">
+    <div><h1>Расчёты</h1><p class="mut">Все сохранённые расчёты с итогами. Переключатель меняет сценарий во всех строках. Ссылкой на расчёт можно поделиться.</p></div>
+    <button type="button" class="pri" data-go="calc">Новый расчёт</button>
   </div>
-  <div id="dbt"></div>
+  <div class="toolbar"><div class="seg" id="list-seg"></div><input id="list-q" type="search" placeholder="Поиск по названию" aria-label="Поиск"><span class="small mut" id="list-st" role="status"></span></div>
+  <div class="card scroll" id="list"></div>
+</section>
+
+<section class="view" id="v-detail"><div id="detail"></div></section>
+
+<section class="view" id="v-base">
+  <div class="vhead"><div><h1>База запусков <span class="mut">(тест)</span></h1><p class="mut">Одна строка — один прошлый запуск. Данные выдуманы, лежат в файле <code>data/launches.js</code>; заменить их реальной выгрузкой можно, не трогая страницу.</p></div></div>
+  <div class="toolbar">
+    <select id="bf-type" aria-label="Тип" style="width:auto"><option value="">Все типы</option><option value="new_category">Новая категория</option><option value="extension">Продукт в категории</option><option value="lto">Лимитированная</option></select>
+    <select id="bf-cat" aria-label="Категория" style="width:auto"><option value="">Все категории</option></select>
+    <select id="bf-mkt" aria-label="Реклама" style="width:auto"><option value="">С рекламой и без</option><option value="1">С рекламой</option><option value="0">Без рекламы</option></select>
+  </div>
+  <div class="card scroll" id="dbt"></div>
+</section>
+
+<section class="view" id="v-defaults">
+  <div class="vhead"><div><h1>Базовые значения <span class="mut">(тест)</span></h1><p class="mut">Подставляются, когда в калькуляторе отмечено «Не знаем». Значения тестовые и лежат в файле <code>data/defaults.js</code> — меняются коммитом в этот файл, чтобы у всех были одинаковые.</p></div></div>
+  <div class="card scroll" id="deft"></div>
+  <h2 style="margin:26px 0 10px">Сеть пиццерий <span class="mut">(тест)</span></h2>
+  <div class="card scroll" id="nett"></div>
 </section>
 
 <style>
-.meth{max-width:80ch}
-.meth h3{margin:30px 0 8px;font-size:21px}
-.meth p,.meth li{margin:6px 0}
-.formula{background:light-dark(#eef1fb,#141c3d);border-radius:10px;padding:12px 14px;font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-x:auto;white-space:pre}
+.meth{max-width:82ch}.meth h2{margin:30px 0 8px}.meth p,.meth li{margin:6px 0;color:#dcdce2}
+.formula{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-x:auto;white-space:pre;margin:8px 0}
 </style>
-<section id="method" class="band">
-  <div class="wrap meth">
-    <h2>Методика</h2>
-    <p class="lead">Модель не прогнозирует продажи новинки. Она считает, при каких продажах и при каком их источнике запуск окупается, и сравнивает этот порог с тем, чего реально достигали похожие запуски. Решение «верим / не верим» остаётся за экспертами — модель делает его явным и сопоставимым между кандидатами.</p>
+<section class="view" id="v-method">
+  <div class="meth">
+    <h1>Методика</h1>
+    <p>Модель не прогнозирует продажи новинки. Она считает, при каких продажах и при каком их источнике запуск окупается, и сравнивает этот порог с тем, чего достигали похожие прошлые запуски. Решение «верим / не верим» остаётся за экспертами: модель делает его явным.</p>
 
-    <h3>1. Маржа одной штуки (франчайзи)</h3>
+    <h2>1. Тип запуска</h2>
+    <ul>
+      <li><b>Новый продукт в существующей категории</b> — одна позиция рядом с похожими. Главный вопрос — сколько продаж будет приростом, а сколько перетечёт из соседних позиций.</li>
+      <li><b>Линейка</b> — несколько позиций сразу. Рейтинг, цена и маржа вводятся в среднем на одну позицию, объём умножается на число позиций, затраты на запуск вводятся на всю линейку.</li>
+      <li><b>Новая категория</b> — такого продукта в меню нет. Главные вопросы — есть ли спрос и выдержит ли кухня.</li>
+      <li><b>Лимитированная позиция</b> — на ограниченное время; горизонт ставьте равным сроку продаж.</li>
+    </ul>
+    <p>Для сравнения с прошлыми запусками первые два типа сопоставляются с запусками «продукт в категории» в базе.</p>
+
+    <h2>2. Маржа одной штуки (пиццерия)</h2>
     <div class="formula">цена без НДС = цена ÷ (1 + НДС)
 m = цена без НДС − ингредиенты − упаковка − труд − списания − (роялти + маркет. сбор) × цена без НДС
 труд = секунды на кухне × стоимость часа ÷ 3600
 списания = % × ингредиенты</div>
-    <p>Ставка НДС по умолчанию 22% (общая ставка с 2026 года). У конкретной пиццерии режим может отличаться: освобождение для общепита или пониженные ставки при УСН. Значение надо сверить с финансами — от него сильно зависит маржа.</p>
+    <p>НДС выбирается из списка: 22% — общая ставка с 2026 года, 10% — льготная для отдельных продуктов питания, 5% и 7% — пониженные ставки для упрощённой системы, 0% — освобождение для общепита при выполнении условий. Режим конкретных пиццерий надо сверить с финансами.</p>
 
-    <h3>2. Откуда берётся каждая продажа</h3>
-    <p>Каждая проданная штука относится к одному из трёх источников. Доли задаются диапазоном: пессимистичный, базовый, оптимистичный сценарии.</p>
+    <h2>3. Откуда берётся каждая продажа</h2>
     <ul>
-      <li><b>a — добавлена к заказу</b> сверх того, что гость взял бы и так. Даёт +m.</li>
-      <li><b>c — заменила другую позицию</b> (= 100% − a − f). Даёт m минус маржу того, что заменила.</li>
-      <li><b>f — новый заказ</b>, которого иначе не было бы. Даёт m плюс маржу остальной корзины минус переменные затраты на заказ.</li>
+      <li><b>a — добавили к заказу</b> сверх того, что гость взял бы и так. Даёт +m.</li>
+      <li><b>c — заменили другую позицию</b> (= 100% − a − f). Даёт m минус маржу того, что заменили.</li>
+      <li><b>f — сделали заказ ради новинки.</b> Даёт m плюс маржу остальной корзины минус затраты на заказ.</li>
     </ul>
     <div class="formula">Δm = a·m + c·(m − m_замещ) + f·(m + маржа корзины − роялти с корзины − затраты на заказ)
-m_замещ = Σ доля_j × (маржа_j − роялти_j) ÷ коэффициент_j</div>
-    <p><b>Конкуренция с пиццей</b> учитывается здесь, а не отдельным коэффициентом. В список замещаемых позиций добавляется пицца с коэффициентом «сколько штук новинки заменяют одну пиццу». Если три хот-дога дают больше маржи, чем одна пицца, которую они заменили, замещение в плюс. Если нет — в минус, и чем лучше продаётся новинка, тем больше потери. Стратегический вопрос «конкурирует ли с пиццей как с брендом» деньгами не меряется, поэтому он вынесен в отдельный флаг «конфликт с позиционированием» и показан в сравнении рядом с экономикой, а не подмешан в неё.</p>
+m_замещ = Σ доля_j × (маржа_j − роялти_j) ÷ штук новинки за одну позицию_j</div>
+    <p><b>Конкуренция с пиццей</b> учитывается здесь: пицца добавляется в список замещаемых позиций с числом «сколько штук новинки заменяют одну пиццу». Если три хот-дога дают больше маржи, чем одна пицца, замена в плюс; если нет — в минус, и чем лучше продаётся новинка, тем больше потери. Стратегическая сторона (конкурирует ли продукт с пиццей как с брендом) деньгами не меряется и вынесена в отдельную оценку.</p>
 
-    <h3>3. Объём продаж</h3>
-    <div class="formula">штук в месяц на пиццерию = заказов в месяц × рейтинг ÷ 100 × штук в заказе × множитель новизны</div>
-    <p>Рейтинг продукта — количество заказов с продуктом на 100 заказов, та же метрика, что используется сейчас. Новинка стоит в меню сверху, поэтому в первый месяц рейтинг выше плато в «пик новизны» раз и линейно опускается до плато за заданное число месяцев. Порог считается по плато, а не по пику.</p>
-    <p>Пиццерии разбиты на кластеры по числу заказов: средняя окупаемость прячет то, что в маленьких пиццериях новинка может не окупаться из-за малых объёмов и списаний.</p>
+    <h2>4. Объём продаж</h2>
+    <div class="formula">штук в месяц на пиццерию = заказов × рейтинг ÷ 100 × штук в заказе × множитель новизны × число позиций (для линейки)</div>
+    <p>Рейтинг продукта — заказов с продуктом на 100 заказов. Новинка стоит в меню сверху, поэтому в первый месяц рейтинг выше плато и линейно опускается до плато за заданное число месяцев. Пиццерии разбиты на кластеры по числу заказов: средняя окупаемость прячет то, что в маленьких пиццериях новинка может не окупаться.</p>
 
-    <h3>4. Минимальная партия и срок хранения</h3>
-    <p>Это честная часть оценки риска поставщика, которую можно посчитать. Если пиццерия за срок хранения не успевает продать минимальную партию, остаток списывается:</p>
+    <h2>5. Минимальная партия и срок хранения</h2>
     <div class="formula">продано за срок хранения U = штук в месяц на плато × срок хранения
-если U < партия: списание в месяц = ингредиенты × (партия − U) ÷ срок хранения</div>
-    <p>Колебания закупочной цены учитываются через диапазон себестоимости в сценариях. Зависимость от одного поставщика и риск качества деньгами не считаются — их стоит записать в заметку кандидата.</p>
+если U &lt; партия: списание в месяц = ингредиенты × (партия − U) ÷ срок хранения</div>
+    <p>Колебания закупочной цены учитываются через диапазон себестоимости. Зависимость от одного поставщика деньгами не считается — её стоит записать в заметку.</p>
 
-    <h3>5. Итог по сторонам</h3>
-    <div class="formula">Франчайзи (сеть) = Σ кластеров: пиццерий × (Σ месяцев штук × Δm − списания по партии − запуск в пиццерии − оборудование)
-УК = (роялти + маркет. сбор) × инкрементальная выручка − затраты УК
-Система = франчайзи + УК</div>
-    <p>Основная сторона — франчайзи: если пиццериям запуск невыгоден, его не примут. Сторона УК показана отдельно, потому что УК получает роялти с выручки и может видеть плюс там, где у пиццерии минус.</p>
+    <h2>6. Итог по сторонам</h2>
+    <div class="formula">Пиццерии (сеть) = Σ кластеров: пиццерий × (Σ месяцев штук × Δm − списания по партии − запуск в пиццерии − оборудование)
+УК = (роялти + сбор) × прирост выручки − затраты УК − доработка приложения
+Система = пиццерии + УК</div>
+    <p>Основная сторона — пиццерии: если им запуск невыгоден, его не примут. УК показана отдельно: она получает роялти с выручки и может видеть плюс там, где у пиццерии минус.</p>
 
-    <h3>6. Порог и аналоги</h3>
-    <p>Порог безубыточности — рейтинг на плато, при котором прибыль франчайзи по сети за горизонт равна нулю (при базовых значениях остальных параметров). Если Δm ≤ 0, порога нет: запуск не окупается ни при каком объёме, и сначала надо менять цену, себестоимость или ожидания по замещению.</p>
-    <p>Порог сравнивается с плато похожих прошлых запусков (тот же тип запуска и та же рекламная поддержка, по желанию — та же категория). Главная цифра — <b>доля аналогов, которые прошли порог</b>. Если её прошли 4 из 5 похожих запусков, это одно решение; если 0 из 5 — другое. Отдельно отмечается, если базовая оценка рейтинга выше всех аналогов: это сигнал проверить оптимизм.</p>
+    <h2>7. Порог и аналоги</h2>
+    <p>Порог — рейтинг на плато, при котором прибыль пиццерий по сети за горизонт равна нулю, при остальных параметрах выбранного сценария. Если Δm ≤ 0, порога нет: каждая продажа в минус, объём не поможет. Порог сравнивается с плато похожих прошлых запусков; главная цифра — <b>сколько похожих запусков этот порог прошли</b>.</p>
 
-    <h3>7. Перевод в пробу и повтор</h3>
-    <div class="formula">рейтинг на плато ≈ 100 × доля попробовавших × доля повторяющих × доля их заказов с продуктом
-→ нужная доля повторяющих = порог ÷ (100 × проба × доля заказов)</div>
-    <p>Это грубое приближение (оно считает, что попробовавшие заказывают так же часто, как все). Оно нужно, чтобы порог можно было сформулировать языком маркетинга: «из попробовавших должен возвращаться каждый третий».</p>
+    <h2>8. «Не знаем» и базовые значения</h2>
+    <p>Если значение неизвестно, отметка «Не знаем» подставляет базовое из вкладки «Базовые значения». Для рейтинга базовое берётся из базы запусков: 25-й процентиль похожих запусков — пессимистичный, медиана — базовый, 75-й — оптимистичный. Если неизвестно, что заменяет новинка, замена считается нейтральной (та же маржа). Все подставленные значения перечисляются в результате, чтобы было видно, на чём держится вывод.</p>
 
-    <h3>8. Альтернативные издержки</h3>
-    <p>У запуска есть цена, которой нет в P&L: слот R&D, место в блоке новинок, внимание команды. Их можно было потратить на другой запуск. Практический способ это учесть — сравнивать кандидата не с нулём, а с типичным запуском. Для этого считается <b>инкрементальная маржа на 100 заказов</b> (рейтинг × Δm) и сравнивается с медианой аналогов (плато × маржа × (1 − доля каннибализации), где доля каннибализации берётся из сигнала по соседу). Если кандидат слабее медианного запуска, ресурс разумнее отдать другому.</p>
+    <h2>9. Проба и повтор</h2>
+    <div class="formula">рейтинг ≈ 100 × доля попробовавших × доля вернувшихся × доля их заказов с продуктом</div>
+    <p>Грубое приближение, чтобы сформулировать порог языком маркетинга: «из попробовавших должен возвращаться каждый третий».</p>
 
-    <h3>9. Сценарии и решение</h3>
-    <p>Модель считает три сценария. Эксперты отмечают, в какой они верят. Пример правила для пилота: базовый сценарий в плюс, порог прошли хотя бы половина аналогов, а потери в пессимистичном сценарии не больше заранее заданной суммы. Правило стоит зафиксировать до расчёта, иначе оно подгоняется под ответ.</p>
+    <h2>10. Альтернативные издержки</h2>
+    <p>Слот R&amp;D, место в блоке новинок и внимание команды можно потратить на другой запуск. Поэтому кандидат сравнивается не только с нулём, но и с типичным запуском: инкрементальная маржа на 100 заказов (рейтинг × Δm) против медианы похожих запусков (плато × маржа × (1 − доля каннибализации по сигналу соседа)).</p>
 
-    <h3>10. Что учтено частично (со звёздочкой)</h3>
+    <h2>11. Что учтено частично</h2>
     <ul>
-      <li><b>Цена выхода</b> — показывается отдельной строкой «если снимем после пилота» и в итог не входит.</li>
-      <li><b>Нагрузка на кухню в пик</b> — через секунды на штуку. Потерянные в пик заказы пиццы не моделируются.</li>
-      <li><b>Место в меню</b> — влияние новинки на конверсию соседних карточек входит в замещение только частично.</li>
-      <li><b>Новые клиенты</b> — входят в долю f. Без рекламы их лучше держать в оптимистичном сценарии, а не в базовом.</li>
+      <li><b>Цена выхода</b> показывается отдельной строкой и в итог не входит.</li>
+      <li><b>Нагрузка на кухню в пик</b> — через секунды на штуку; потерянные в пик заказы пиццы не моделируются.</li>
+      <li><b>Новые клиенты</b> входят в долю f. Без рекламы их лучше держать в оптимистичном сценарии.</li>
     </ul>
 
-    <h3>11. Как устроена база запусков</h3>
-    <p>Одна строка — один запуск, все метрики посчитаны одинаково. Поля описаны в начале файла <code>data/launches.js</code>. Ключевые:</p>
+    <h2>12. База запусков</h2>
     <ul>
       <li><b>Рейтинг на 2-й, 4-й неделе и на плато</b> — по дате запуска из истории заказов.</li>
-      <li><b>Сигнал каннибализации</b> — изменение рейтинга ближайшего «соседа»: среднее за 8 недель после запуска минус 8 недель до, минус такая же разница год назад (поправка на сезонность). Без контрольных пиццерий это сигнал, а не доказательство: на соседа влияют и другие события.</li>
-      <li><b>Реклама</b> — отдельным полем. У запусков с рекламой выше и рейтинг, и каннибализация, поэтому смешивать их с запусками без рекламы нельзя.</li>
-      <li><b>Снятые продукты</b> — обязательно. Без них база приукрашена.</li>
+      <li><b>Сигнал каннибализации</b> — изменение рейтинга ближайшего «соседа»: среднее за 8 недель после запуска минус 8 недель до, минус такая же разница год назад. Без контрольных пиццерий это сигнал, а не доказательство.</li>
+      <li><b>Реклама</b> — отдельным полем: у запусков с рекламой выше и рейтинг, и каннибализация.</li>
+      <li><b>Снятые продукты</b> обязательны, иначе база приукрашена.</li>
     </ul>
-    <p>Чтобы подключить реальные данные, достаточно заменить файл <code>data/launches.js</code> массивом в том же формате (позже — выгрузкой из хранилища по расписанию).</p>
   </div>
 </section>
 
-<footer class="wrap small mut" style="padding:24px 20px 40px">Все числа в тестовых кандидатах и в базе запусков выдуманы. Черновики хранятся в этом браузере; общая версия и история — в репозитории (раздел «Сохранённые расчёты»).</footer>
+<section class="view" id="v-access">
+  <div class="vhead"><div><h1>Доступ к Git</h1><p class="mut">Расчёты хранятся файлами <code>calcs/*.json</code> в репозитории, каждое сохранение — коммит. Смотреть расчёты можно без токена; чтобы сохранять и удалять, нужен личный токен GitHub.</p></div></div>
+  <div class="card" style="max-width:760px">
+    <div class="two">
+      <div><label for="gh-owner" class="small mut">Владелец</label><input id="gh-owner"></div>
+      <div><label for="gh-repo" class="small mut">Репозиторий</label><input id="gh-repo"></div>
+      <div><label for="gh-branch" class="small mut">Ветка</label><input id="gh-branch"></div>
+    </div>
+    <div style="margin-top:12px"><label for="gh-token" class="small mut">Личный токен GitHub</label><input id="gh-token" type="password" autocomplete="off"></div>
+    <p class="small mut">Как получить: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Repository access — только этот репозиторий; Permissions → Contents: Read and write. Токен хранится только в этом браузере и отправляется только в api.github.com. Коммиты подписываются вашим аккаунтом, поэтому в истории видно, кто что поменял.</p>
+    <p class="small" id="gh-env"></p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;place-items:center;z-index:50;padding:16px}
+.modal.on{display:grid}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;max-width:520px;width:100%}
+.mbox h2{margin-bottom:8px}.mbox p{color:#dcdce2}
+.mbox .btns{margin-top:16px;justify-content:flex-end}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title"><div class="mbox" id="mbox"></div></div>
 
 <script src="data/launches.js"></script>
+<script src="data/defaults.js"></script>
 <script>
 {
 const DB = Array.isArray(window.LAUNCHES) ? window.LAUNCHES : [];
-const TYPES = [['new_category','Новая категория'],['extension','Расширение категории'],['lto','Лимитированная']];
-const CATS = [['pizza','Пицца'],['snack','Закуски'],['wrap','Роллы и сэндвичи'],['dessert','Десерты'],['drink','Напитки'],['breakfast','Завтраки'],['soup','Супы'],['salad','Салаты'],['hotdog','Хот-доги']];
-const tName = v => (TYPES.find(t=>t[0]===v)||[,v])[1];
-const cName = v => (CATS.find(t=>t[0]===v)||[,v])[1];
-const SC = ['P','B','O'], SCN = {P:'Пессим.',B:'Базовый',O:'Оптим.'};
-const KEY = 'launch-calc-v1';
+const DEF = window.DEFAULTS || {};
+const NET = window.NETWORK || {clusters:[]};
+const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf = (x,d=0) => Number.isFinite(x) ? x.toLocaleString('ru-RU',{maximumFractionDigits:d,minimumFractionDigits:d}) : '—';
 const mln = x => Number.isFinite(x) ? (x/1e6).toLocaleString('ru-RU',{maximumFractionDigits:1,minimumFractionDigits:1}) + ' млн ₽' : '—';
 const rub = x => Number.isFinite(x) ? nf(x,0) + ' ₽' : '—';
 const sgn = x => x >= 0 ? 'good' : 'bad';
-const median = a => { if(!a.length) return NaN; const s=[...a].sort((x,y)=>x-y), m=s.length>>1; return s.length%2 ? s[m] : (s[m-1]+s[m])/2; };
+const num = x => (x===''||x===null||x===undefined||!Number.isFinite(+x)) ? null : +x;
+const quant = (a,q) => { if(!a.length) return NaN; const s=[...a].sort((x,y)=>x-y), p=(s.length-1)*q, i=Math.floor(p); return s[i]+(s[Math.min(i+1,s.length-1)]-s[i])*(p-i); };
+const median = a => quant(a,.5);
 
-const HOTDOG = {
-  id:'hotdog', name:'Хот-дог (тест)', type:'new_category', category:'hotdog', marketing:false, brand:2, ops:2, belief:'', note:'',
-  price:189, vat:22, pack:6, laborRate:420, royalty:5, mfee:0, upo:1.4, peak:1.8, decay:3, horizon:12, trialT:12, repeatQ:30,
-  food:{P:55,B:48,O:42}, labor:{P:40,B:30,O:20}, writeoff:{P:6,B:4,O:3},
-  rating:{P:1,B:2,O:3.5}, a:{P:25,B:40,O:55}, f:{P:2,B:5,O:10},
-  subs:[{name:'Додстер',share:45,price:219,margin:110,ratio:1},{name:'Закуски',share:35,price:199,margin:105,ratio:1},{name:'Маленькая пицца',share:20,price:499,margin:230,ratio:2}],
-  basketRev:900, basketM:330, orderCost:120,
-  fixedPizzeria:15000, equipment:0, central:3500000, lot:200, shelf:6, exitCost:8000,
-  fA:{type:true,mkt:true,cat:false}
-};
-const MEAT = {
-  id:'meat', name:'Мясная пицца-флагман (тест)', type:'extension', category:'pizza', marketing:false, brand:0, ops:1, belief:'', note:'',
-  price:899, vat:22, pack:25, laborRate:420, royalty:5, mfee:0, upo:1.05, peak:1.6, decay:2, horizon:12, trialT:20, repeatQ:25,
-  food:{P:300,B:280,O:265}, labor:{P:10,B:5,O:0}, writeoff:{P:4,B:3,O:2},
-  rating:{P:2.5,B:4,O:6}, a:{P:5,B:10,O:15}, f:{P:2,B:4,O:6},
-  subs:[{name:'Другие мясные пиццы',share:60,price:799,margin:400,ratio:1},{name:'Прочие пиццы',share:40,price:749,margin:380,ratio:1}],
-  basketRev:400, basketM:150, orderCost:120,
-  fixedPizzeria:5000, equipment:0, central:1500000, lot:0, shelf:0, exitCost:2000,
-  fA:{type:false,mkt:true,cat:true}
-};
-const NET = {clusters:[{name:'Малые',n:150,orders:2500},{name:'Средние',n:350,orders:5000},{name:'Крупные',n:150,orders:9000}]};
+const TYPES = [
+  ['item','Новый продукт в категории','Одна позиция рядом с похожими: новая пицца, новая закуска'],
+  ['line','Линейка','Несколько позиций сразу, например линейка мясных пицц'],
+  ['new_category','Новая категория','Такого продукта в меню ещё нет: хот-доги, супы, завтраки'],
+  ['lto','Лимитированная позиция','Продаётся ограниченное время']];
+const tName = v => (TYPES.find(t=>t[0]===v)||[,v])[1];
+const TSHORT = {item:'В категории',line:'Линейка',new_category:'Новая категория',lto:'Лимитированная'};
+const DBTYPE = t => t==='new_category' ? 'new_category' : t==='lto' ? 'lto' : 'extension';
+const DBTN = {new_category:'Новая категория',extension:'Продукт в категории',lto:'Лимитированная'};
+const CATS = [['pizza','Пицца'],['snack','Закуски'],['wrap','Роллы и сэндвичи'],['hotdog','Хот-доги'],['dessert','Десерты'],['drink','Напитки'],['breakfast','Завтраки'],['soup','Супы'],['salad','Салаты']];
+const cName = v => (CATS.find(t=>t[0]===v)||[,v])[1];
+const BRAND = [[0,'Не конкурирует с пиццей'],[1,'Слабо: другой повод'],[2,'Заметно: похожий повод'],[3,'Прямо: замена пиццы']];
+const OPS = [[1,'Как текущие позиции'],[2,'Немного дольше'],[3,'Новый шаг на кухне'],[4,'Новый процесс'],[5,'Новый процесс и оборудование']];
+const BELIEF = [['','Ещё не решили'],['P','Пессимистичный'],['B','Базовый'],['O','Оптимистичный']];
+const VATS = [[22,'22% — общая ставка'],[10,'10% — льготная, отдельные продукты питания'],[7,'7% — пониженная при УСН'],[5,'5% — пониженная при УСН'],[0,'0% — освобождение для общепита']];
+const SC = ['P','B','O'], SCN = {P:'Пессимистичный',B:'Базовый',O:'Оптимистичный'}, SCS = {P:'Пессим.',B:'База',O:'Оптим.'};
 
-let state = null;
-const fresh = () => ({cur:'hotdog', cands:[structuredClone(HOTDOG), structuredClone(MEAT)], net:structuredClone(NET)});
-
-const FIELDS = [
-  ['Продукт',[
-    ['name','Название','','text'],
-    ['type','Тип запуска','','sel',TYPES],
-    ['category','Категория','','sel',CATS],
-    ['marketing','Будет рекламная поддержка','','chk'],
-    ['brand','Конфликт с позиционированием','0 — нет, 3 — сильный','num','Не входит в деньги, показывается в сравнении'],
-    ['ops','Сложность для кухни','1–5','num','Флаг для сравнения; в деньгах — через секунды на штуку'],
-  ],true],
-  ['Цена и себестоимость',[
-    ['price','Цена для гостя','₽ с НДС','num'],
-    ['vat','НДС','%','num','22% — общая ставка; режим пиццерии уточнить у финансов'],
-    ['food','Ингредиенты','₽ за штуку без НДС','scen'],
-    ['pack','Упаковка','₽ за штуку','num'],
-    ['labor','Время на кухне','секунд на штуку','scen'],
-    ['laborRate','Час труда с налогами','₽','num'],
-    ['writeoff','Обычные списания','% от ингредиентов','scen','Можно взять как у похожего ингредиента в пиццерии'],
-    ['royalty','Роялти','% выручки без НДС','num'],
-    ['mfee','Маркетинговый сбор','% выручки без НДС','num'],
-  ],true],
-  ['Спрос',[
-    ['rating','Рейтинг на плато','заказов с продуктом на 100','scen'],
-    ['upo','Штук в заказе с продуктом','шт','num'],
-    ['peak','Пик новизны в 1-й месяц','× к плато','num'],
-    ['decay','Месяцев до плато','','num'],
-    ['horizon','Горизонт расчёта','месяцев','num'],
-  ],true],
-  ['Откуда продажи',[
-    ['a','a — добавлен к заказу','% продаж','scen'],
-    ['f','f — новый заказ','% продаж','scen','Без рекламы новых клиентов почти нет: держите f малым'],
-    ['__c'],
-    ['__subs'],
-    ['basketRev','Остальная корзина нового заказа','₽ с НДС','num'],
-    ['basketM','Маржа остальной корзины','₽ до роялти','num'],
-    ['orderCost','Переменные затраты на заказ','₽ (курьер и пр.)','num'],
-  ],true],
-  ['Запуск и поставки',[
-    ['fixedPizzeria','Запуск в пиццерии','₽ на пиццерию (обучение, материалы)','num'],
-    ['equipment','Оборудование','₽ на пиццерию','num'],
-    ['central','Затраты УК','₽ всего (R&D, документы, поставщик)','num'],
-    ['lot','Минимальная партия','штук на пиццерию, 0 — нет ограничения','num'],
-    ['shelf','Срок хранения','месяцев','num'],
-    ['exitCost','Цена выхода*','₽ на пиццерию, в итог не входит','num'],
-  ],false],
-  ['Проба и повтор',[
-    ['trialT','Попробуют за горизонт','% активных клиентов','num'],
-    ['repeatQ','Доля заказов повторяющих с продуктом','%','num'],
-  ],false],
-  ['Сеть (общая для всех кандидатов)',[['__net']],false],
+const GROUPS = [
+ {t:'Цена и себестоимость', f:[
+  {k:'price',l:'Цена для гостя',u:'₽ с НДС',kind:'num',noUnk:true,h:'Цена в меню, как её увидит гость. Для линейки — средняя по позициям.',ex:'189'},
+  {k:'vat',l:'НДС',kind:'sel',opts:VATS,h:'Ставка, по которой пиццерия платит НДС с этой продажи. Не уверены — оставьте 22% и уточните у финансов.'},
+  {k:'food',l:'Ингредиенты',u:'₽ на штуку без НДС',kind:'scen',h:'Себестоимость продуктов по техкарте. В пессимистичном — если поставщик поднимет цену. «Не знаем» — возьмём долю от цены.',ex:'48'},
+  {k:'pack',l:'Упаковка',u:'₽ на штуку',kind:'num',h:'Коробка, пакет, салфетка — всё, что уходит вместе с продуктом.',ex:'6'},
+  {k:'labor',l:'Время на кухне',u:'секунд на штуку',kind:'scen',h:'Сколько секунд работы добавляет одна штука. Это и есть нагрузка на операционку.',ex:'30'},
+  {k:'laborRate',l:'Час работы сотрудника',u:'₽ с налогами',kind:'num',h:'Полная стоимость часа сотрудника кухни.',ex:'420'},
+  {k:'writeoff',l:'Обычные списания',u:'% от ингредиентов',kind:'scen',h:'Сколько продуктов портится или выбрасывается. Можно взять как у похожего ингредиента, который уже есть в пиццерии.',ex:'4'},
+  {k:'royalty',l:'Роялти',u:'% выручки без НДС',kind:'num',h:'Сколько пиццерия платит управляющей компании с выручки.',ex:'5'},
+  {k:'mfee',l:'Маркетинговый сбор',u:'% выручки без НДС',kind:'num',zero:true,noUnk:true,h:'Если пиццерия отчисляет в маркетинговый фонд. Пусто — 0.'}]},
+ {t:'Спрос', f:[
+  {k:'rating',l:'Рейтинг продукта на плато',u:'заказов с продуктом на 100 заказов',kind:'scen',h:'Через 2–3 месяца после запуска, когда пройдёт эффект новинки. Для линейки — на одну позицию. «Не знаем» — возьмём по похожим запускам из базы.',ex:'2'},
+  {k:'upo',l:'Штук в одном заказе',u:'шт',kind:'num',h:'Сколько штук берут за раз, если берут. Хот-доги на семью — больше одного.',ex:'1.4'},
+  {k:'peak',l:'Всплеск в первый месяц',u:'во сколько раз выше плато',kind:'num',h:'Новинки стоят в меню сверху, поэтому в первый месяц продаются лучше.',ex:'1.8'},
+  {k:'decay',l:'Месяцев до плато',u:'мес',kind:'num',h:'За сколько месяцев продажи опустятся с пика до обычного уровня.',ex:'3'},
+  {k:'horizon',l:'Горизонт расчёта',u:'мес',kind:'num',h:'За какой срок считаем окупаемость. Обычно 12; для лимитированной — срок продаж.',ex:'12'}]},
+ {t:'Откуда возьмутся продажи', intro:'Каждая продажа новинки — одно из трёх: её добавили к заказу сверху (a), ради неё сделали заказ (f) или ею заменили другую позицию (c). Вы вводите a и f, остаток считается заменой.', f:[
+  {k:'a',l:'a — добавили к заказу сверх обычного',u:'% продаж',kind:'scen',h:'Гость взял бы то же самое, а новинку добавил сверху. Чистый плюс.',ex:'40'},
+  {k:'f',l:'f — сделали заказ ради новинки',u:'% продаж',kind:'scen',h:'Заказа иначе не было бы: новый клиент или лишний заказ. Без рекламы обычно мало.',ex:'5'},
+  {k:'__c'},
+  {k:'subs',l:'Что заменяет новинка',kind:'subs',h:'Позиции, которые гости будут брать реже. Доля — от замен, в сумме 100%. «Штук за 1» — сколько штук новинки заменяют одну такую позицию: например, 2 хот-дога вместо маленькой пиццы.'},
+  {k:'basketRev',l:'Остальная корзина в заказе ради новинки',u:'₽ с НДС',kind:'num',h:'Что ещё гость купит в заказе, который сделал ради новинки.',ex:'900'},
+  {k:'basketM',l:'Маржа этой корзины',u:'₽ до роялти',kind:'num',h:'Сколько маржи принесут эти позиции.',ex:'330'},
+  {k:'orderCost',l:'Затраты на один заказ',u:'₽',kind:'num',h:'Курьер, эквайринг и прочее, что тратится на каждый заказ.',ex:'120'}]},
+ {t:'Затраты на запуск и поставки', f:[
+  {k:'fixedPizzeria',l:'Запуск в одной пиццерии',u:'₽',kind:'num',h:'Обучение, материалы, первая закупка — на одну пиццерию.',ex:'15000'},
+  {k:'equipment',l:'Оборудование',u:'₽ на пиццерию',kind:'num',zero:true,noUnk:true,h:'Если нужно новое оборудование. Пусто — не нужно.'},
+  {k:'central',l:'Затраты управляющей компании',u:'₽ всего',kind:'num',h:'R&D, техкарты, документы, поиск поставщика, дизайн. Для линейки — на всю линейку.',ex:'2000000'},
+  {k:'appCost',l:'Доработка приложения',u:'₽',kind:'num',when:'app',h:'Новый раздел, особая карточка, конструктор — то, что нужно сделать в приложении.',ex:'500000'},
+  {k:'lot',l:'Минимальная партия',u:'штук на пиццерию',kind:'num',zero:true,noUnk:true,h:'Сколько штук минимум приходит в пиццерию за раз. Пусто — без ограничений.'},
+  {k:'shelf',l:'Срок хранения',u:'мес',kind:'num',h:'Сколько хранится ингредиент; у заморозки дольше.',ex:'6'},
+  {k:'exitCost',l:'Цена выхода',u:'₽ на пиццерию',kind:'num',zero:true,noUnk:true,h:'Сколько потеряем на пиццерию, если снимем продукт: остатки, материалы. В итог не входит.'}]},
+ {t:'Проба и повтор', closed:true, f:[
+  {k:'trialT',l:'Сколько клиентов попробуют',u:'% активных за горизонт',kind:'num',zero:true,h:'Нужно, чтобы перевести порог в «сколько попробовавших должны вернуться».',ex:'10'},
+  {k:'repeatQ',l:'Как часто берут вернувшиеся',u:'% их заказов',kind:'num',zero:true,h:'В какой доле заказов вернувшийся клиент берёт новинку.',ex:'25'}]},
 ];
+const FLAT = GROUPS.flatMap(g=>g.f).filter(f=>f.kind);
 
-const cur = () => state.cands.find(c=>c.id===state.cur) || state.cands[0];
-const val = (c,k,s) => { const v=c[k]; return (v && typeof v==='object' && 'B' in v) ? +v[s] : +v; };
-
-function unit(c,s,o={}){
-  const g = k => (k in o) ? o[k] : val(c,k,s);
-  const vat = (+c.vat||0)/100, roy = ((+c.royalty||0)+(+c.mfee||0))/100;
-  const pEx = (+c.price||0)/(1+vat);
-  const food = g('food'), labor = g('labor')*(+c.laborRate||0)/3600, wo = g('writeoff')/100*food, ry = roy*pEx;
-  const m = pEx - food - (+c.pack||0) - labor - wo - ry;
-  const tot = c.subs.reduce((x,b)=>x+(+b.share||0),0);
-  let lostM=0, lostR=0;
-  if(tot>0) for(const b of c.subs){ const w=(+b.share||0)/tot, r=(+b.ratio||1), pe=(+b.price||0)/(1+vat); lostM += w*((+b.margin||0)-roy*pe)/r; lostR += w*pe/r; }
-  const a=Math.max(0,g('a'))/100, f=Math.max(0,g('f'))/100, cc=Math.max(0,1-a-f);
-  const bRev=(+c.basketRev||0)/(1+vat), bM=(+c.basketM||0)-roy*bRev-(+c.orderCost||0);
-  const dm = a*m + cc*(m-lostM) + f*(m+bM);
-  const drev = a*pEx + cc*(pEx-lostR) + f*(pEx+bRev);
-  return {pEx,food,pack:+c.pack||0,labor,wo,ry,m,lostM,lostR,a,f,c:cc,bM,dm,drev,roy,subTot:tot,rating:g('rating')};
+function blank(){
+  const c = {name:'', type:'item', category:'pizza', count:3, marketing:false, app:false, brand:0, ops:1, belief:'', note:'', unk:{}, fA:{type:true,mkt:true,cat:false},
+    subs:[{name:'',share:'',price:'',margin:'',ratio:1}]};
+  for(const f of FLAT){ if(f.kind==='scen') c[f.k]={P:'',B:'',O:''}; else if(f.kind==='num') c[f.k]=''; }
+  c.vat = 22;
+  return c;
 }
-function mults(c){ const H=Math.max(1,Math.round(+c.horizon||12)), d=Math.max(0,+c.decay||0), p=+c.peak||1, out=[]; for(let t=0;t<H;t++) out.push(t<d ? p-(p-1)*t/d : 1); return out; }
 
-function run(c,s,o={}){
-  const u = unit(c,s,o), M = mults(c), sM = M.reduce((x,y)=>x+y,0), H=M.length;
-  const lot=+c.lot||0, shelf=+c.shelf||0, fixP=(+c.fixedPizzeria||0)+(+c.equipment||0);
-  let fr=0, uk=0, cum=-(+c.central||0), pay=null;
-  const cl = state.net.clusters.map(k=>{
-    const units = (+k.orders||0)*u.rating/100*(+c.upo||1);
+/* ---------- model ---------- */
+function analogs(c){
+  const fa = c.fA || {}, t = DBTYPE(c.type);
+  return DB.filter(d => (!fa.type || d.type===t) && (!fa.mkt || !!d.mkt===!!c.marketing) && (!fa.cat || d.cat===c.category));
+}
+function defScen(k,c,pEx){
+  const d = DEF[k] || {};
+  if(d.analog){
+    let p = analogs(c).map(x=>+x.plat); if(p.length<2) p = DB.filter(x=>x.type===DBTYPE(c.type)).map(x=>+x.plat);
+    if(!p.length) return {P:.5,B:1,O:2};
+    const r = q => Math.round(quant(p,q)*10)/10; return {P:r(.25),B:r(.5),O:r(.75)};
+  }
+  if(d.pct) return {P:d.v.P*pEx,B:d.v.B*pEx,O:d.v.O*pEx};
+  return d.v && typeof d.v==='object' ? {...d.v} : {P:0,B:0,O:0};
+}
+function resolve(c){
+  const r = {...c}, miss = [], used = [];
+  r.vat = num(c.vat) ?? 22;
+  const pEx = (num(c.price)||0)/(1+r.vat/100);
+  if(!String(c.name||'').trim()) miss.push('Название');
+  for(const f of FLAT){
+    if(f.kind==='subs' || f.kind==='sel') continue;
+    if(f.when==='app' && !c.app){ r[f.k] = 0; continue; }
+    const unk = !f.noUnk && c.unk?.[f.k];
+    if(f.kind==='scen'){
+      if(unk){ r[f.k] = defScen(f.k,c,pEx); used.push(f.l); }
+      else { const B = num(c[f.k]?.B); if(B===null){ miss.push(f.l); r[f.k]={P:0,B:0,O:0}; } else r[f.k] = {P:num(c[f.k].P)??B, B, O:num(c[f.k].O)??B}; }
+    } else {
+      if(unk){ r[f.k] = DEF[f.k]?.v ?? 0; used.push(f.l); }
+      else { const v = num(c[f.k]); if(v===null){ if(!f.zero) miss.push(f.l); r[f.k]=0; } else r[f.k]=v; }
+    }
+  }
+  r.count = c.type==='line' ? Math.max(1, num(c.count)||1) : 1;
+  if(c.unk?.subs){ r.subsNeutral = true; r.subs = []; used.push('Что заменяет новинка'); }
+  else {
+    r.subsNeutral = false;
+    r.subs = (c.subs||[]).filter(s=>num(s.share)>0).map(s=>({name:s.name, share:+s.share, price:num(s.price)||0, margin:num(s.margin)||0, ratio:num(s.ratio)||1}));
+    const cB = 100 - (r.a?.B||0) - (r.f?.B||0);
+    if(cB>0.5 && !r.subs.length) miss.push('Что заменяет новинка');
+  }
+  return {r, miss, used};
+}
+const V = (r,k,s) => { const v=r[k]; return (v && typeof v==='object' && 'B' in v) ? +v[s] : +v; };
+function unit(r,s,o={}){
+  const g = k => (k in o) ? o[k] : V(r,k,s);
+  const vat = r.vat/100, roy = ((r.royalty||0)+(r.mfee||0))/100, pEx = (r.price||0)/(1+vat);
+  const food = g('food'), labor = g('labor')*(r.laborRate||0)/3600, wo = g('writeoff')/100*food, ry = roy*pEx;
+  const m = pEx - food - (r.pack||0) - labor - wo - ry;
+  let lostM = 0, lostR = 0, tot = 0;
+  if(r.subsNeutral){ lostM = m; lostR = pEx; tot = 100; }
+  else { tot = r.subs.reduce((x,b)=>x+b.share,0); if(tot>0) for(const b of r.subs){ const w=b.share/tot, pe=b.price/(1+vat); lostM += w*(b.margin-roy*pe)/b.ratio; lostR += w*pe/b.ratio; } }
+  const a = Math.max(0,g('a'))/100, f = Math.max(0,g('f'))/100, cc = Math.max(0,1-a-f);
+  const bRev = (r.basketRev||0)/(1+vat), bM = (r.basketM||0) - roy*bRev - (r.orderCost||0);
+  return {pEx,food,pack:r.pack||0,labor,wo,ry,m,lostM,lostR,a,f,c:cc,bM,roy,subTot:tot,
+    dm: a*m + cc*(m-lostM) + f*(m+bM), drev: a*pEx + cc*(pEx-lostR) + f*(pEx+bRev), rating:g('rating')};
+}
+function mults(r){ const H=Math.max(1,Math.round(r.horizon||12)), d=Math.max(0,r.decay||0), p=r.peak||1, o=[]; for(let t=0;t<H;t++) o.push(t<d ? p-(p-1)*t/d : 1); return o; }
+function run(r,s,o={}){
+  const u = unit(r,s,o), M = mults(r), sM = M.reduce((x,y)=>x+y,0), H = M.length;
+  const lot = r.lot||0, shelf = r.shelf||0, fixP = (r.fixedPizzeria||0)+(r.equipment||0), central = (r.central||0)+(r.app?(r.appCost||0):0);
+  let fr = 0, uk = 0, cum = -central, pay = null;
+  const cl = NET.clusters.map(k=>{
+    const units = (+k.orders||0)*u.rating/100*(r.upo||1)*r.count;
     const U = units*shelf, waste = (lot>0 && shelf>0 && U<lot) ? u.food*(lot-U)/shelf : 0;
     const p = units*sM*u.dm - H*waste - fixP;
-    fr += (+k.n||0)*p; uk += (+k.n||0)*units*sM*u.roy*u.drev;
-    cum -= (+k.n||0)*fixP;
-    return {name:k.name,n:+k.n||0,units,waste,monthly:units*u.dm-waste,profit:p,lotMonths:units>0&&lot>0?lot/units:null};
+    fr += (+k.n||0)*p; uk += (+k.n||0)*units*sM*u.roy*u.drev; cum -= (+k.n||0)*fixP;
+    return {name:k.name, n:+k.n||0, units, waste, monthly:units*u.dm-waste, profit:p};
   });
-  for(let t=0;t<H;t++){ for(const k of cl){ cum += k.n*(k.units*M[t]*(u.dm+u.roy*u.drev) - k.waste); } if(pay===null && cum>=0) pay=t+1; }
-  uk -= (+c.central||0);
-  return {u,cl,fr,uk,sys:fr+uk,pay,H};
+  for(let t=0;t<H;t++){ for(const k of cl) cum += k.n*(k.units*M[t]*(u.dm+u.roy*u.drev) - k.waste); if(pay===null && cum>=0) pay=t+1; }
+  uk -= central;
+  return {u, cl, fr, uk, sys:fr+uk, pay, H};
 }
-function breakEven(c,side='fr',s='B'){
-  const f = r => run(c,s,{rating:r})[side];
-  if(f(100) < 0) return null;
-  if(f(0) >= 0) return 0;
-  let lo=0, hi=100; for(let i=0;i<50;i++){ const mid=(lo+hi)/2; if(f(mid)>=0) hi=mid; else lo=mid; }
-  return hi;
-}
-function analogs(c){
-  const fa = c.fA || {type:true,mkt:true,cat:false};
-  return DB.filter(d => (!fa.type || d.type===c.type) && (!fa.mkt || !!d.mkt===!!c.marketing) && (!fa.cat || d.cat===c.category));
-}
+function solve(fn){ if(fn(100)<0) return null; if(fn(0)>=0) return 0; let lo=0,hi=100; for(let i=0;i<45;i++){ const m=(lo+hi)/2; if(fn(m)>=0) hi=m; else lo=m; } return hi; }
 const cannibShare = d => Math.min(1, Math.max(0, -(+d.dn||0)/(+d.plat||1)));
-
-function summary(c){
-  const R = {}; for(const s of SC) R[s]=run(c,s);
-  const be = breakEven(c,'fr'), beSys = breakEven(c,'sys'), beP = breakEven(c,'fr','P');
-  const an = analogs(c), plats = an.map(d=>+d.plat);
+function summary(r,s){
+  const R = {}; for(const x of SC) R[x] = run(r,x);
+  const be = solve(x=>run(r,s,{rating:x}).fr);
+  const an = analogs(r), rat = V(r,'rating',s);
   const pass = be===null ? 0 : an.filter(d=>+d.plat>=be).length;
-  const above = plats.length ? plats.filter(p=>p<val(c,'rating','B')).length : 0;
-  const per100 = val(c,'rating','B')*R.B.u.dm;
-  const anPer100 = median(an.map(d=>+d.plat*(+d.margin)*(1-cannibShare(d))));
-  const anCannib = median(an.map(cannibShare));
-  return {R,be,beSys,beP,an,pass,above,per100,anPer100,anCannib};
-}
-
-/* ---------- inputs ---------- */
-function fieldHTML(c,f){
-  const [k,label,u,kind,opt] = f;
-  if(k==='__c') return `<div class="fld"><label>c — заменила другую позицию <span class="u">= 100% − a − f</span></label><div class="trio">${SC.map(s=>`<div><span>${SCN[s]}</span><b id="c-${s}" class="cpill"></b></div>`).join('')}</div><div class="hint" id="c-hint"></div></div>`;
-  if(k==='__subs') return `<div class="fld"><label>Что заменяет новинка <span class="u">доли от c, маржа до роялти</span></label>
-    <div class="scroll"><table class="subs"><thead><tr><th>Позиция</th><th>Доля, %</th><th>Цена, ₽</th><th>Маржа, ₽</th><th title="Сколько штук новинки заменяют одну штуку этой позиции">Шт. за 1</th><th></th></tr></thead><tbody>
-    ${c.subs.map((b,i)=>`<tr><td><input id="sb-${i}-name" data-sub="${i}" data-sf="name" value="${esc(b.name)}" aria-label="Позиция"></td>${['share','price','margin','ratio'].map(sf=>`<td><input type="number" step="any" inputmode="decimal" id="sb-${i}-${sf}" data-sub="${i}" data-sf="${sf}" value="${esc(b[sf])}" aria-label="${sf}"></td>`).join('')}<td><button type="button" data-delsub="${i}" aria-label="Удалить строку" style="padding:4px 12px">×</button></td></tr>`).join('')}
-    </tbody></table></div><button type="button" id="addsub" style="margin-top:6px">+ позиция</button><div class="hint" id="subs-hint">Шт. за 1: сколько штук новинки заменяют одну штуку позиции. Например, 2 хот-дога вместо одной маленькой пиццы.</div></div>`;
-  if(k==='__net') return `<div class="scroll"><table class="subs"><thead><tr><th>Кластер</th><th>Пиццерий</th><th>Заказов в месяц</th></tr></thead><tbody>
-    ${state.net.clusters.map((k2,i)=>`<tr><td><input id="nt-${i}-name" data-net="${i}" data-nf="name" value="${esc(k2.name)}" aria-label="Кластер"></td><td><input type="number" id="nt-${i}-n" data-net="${i}" data-nf="n" value="${esc(k2.n)}" aria-label="Пиццерий"></td><td><input type="number" id="nt-${i}-orders" data-net="${i}" data-nf="orders" value="${esc(k2.orders)}" aria-label="Заказов"></td></tr>`).join('')}
-    </tbody></table></div><div class="hint">Тестовые значения. Заменить на реальное число пиццерий и средние заказы по кластерам.</div>`;
-  const lab = `<label for="f-${k}${kind==='scen'?'-B':''}">${esc(label)} ${u?`<span class="u">${esc(u)}</span>`:''}</label>`;
-  const hint = (kind!=='sel' && opt) ? `<div class="hint">${esc(opt)}</div>` : '';
-  if(kind==='text') return `<div class="fld">${lab}<input id="f-${k}" data-k="${k}" value="${esc(c[k])}"></div>`;
-  if(kind==='sel') return `<div class="fld">${lab}<select id="f-${k}" data-k="${k}">${opt.map(o=>`<option value="${o[0]}" ${c[k]===o[0]?'selected':''}>${esc(o[1])}</option>`).join('')}</select></div>`;
-  if(kind==='chk') return `<label class="chk"><input type="checkbox" id="f-${k}" data-k="${k}" ${c[k]?'checked':''}> ${esc(label)}</label>`;
-  if(kind==='scen') return `<div class="fld">${lab}<div class="trio">${SC.map(s=>`<div><span>${SCN[s]}</span><input type="number" step="any" inputmode="decimal" id="f-${k}-${s}" data-k="${k}" data-s="${s}" value="${esc(c[k][s])}" aria-label="${esc(label)}: ${SCN[s]}"></div>`).join('')}</div>${hint}</div>`;
-  return `<div class="fld">${lab}<input type="number" step="any" inputmode="decimal" id="f-${k}" data-k="${k}" value="${esc(c[k])}">${hint}</div>`;
-}
-function renderInputs(){
-  const c = cur();
-  document.getElementById('inputs').innerHTML = FIELDS.map(([t,fs,open])=>`<details ${open?'open':''}><summary>${esc(t)}</summary><div class="grp">${fs.map(f=>fieldHTML(c,f)).join('')}</div></details>`).join('')
-   + `<details><summary>Заметка</summary><div class="grp"><textarea id="f-note" data-k="note" rows="4" style="width:100%;font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card)" placeholder="Риски поставщика, качество, допущения">${esc(c.note)}</textarea></div></details>`;
-}
-function renderCands(){
-  document.getElementById('cands').innerHTML = state.cands.map(c=>`<button type="button" data-cand="${esc(c.id)}" class="${c.id===state.cur?'on':''}">${esc(c.name)}</button>`).join('')
-   + `<button type="button" class="ghost" id="dup">Копия</button><button type="button" class="ghost" id="newc">+ Кандидат</button>${state.cands.length>1?'<button type="button" class="ghost" id="delc">Удалить</button>':''}<button type="button" class="ghost" id="reset">Сбросить к тестовым</button>`;
+  return {R, be, an, pass, rat, above: an.filter(d=>+d.plat<rat).length,
+    per100: rat*R[s].u.dm*r.count, anPer100: median(an.map(d=>+d.plat*(+d.margin)*(1-cannibShare(d)))), anC: median(an.map(cannibShare))};
 }
 
 /* ---------- results ---------- */
-function renderRes(){
-  const c = cur(), S = summary(c), B = S.R.B, u = B.u;
-  const rB = val(c,'rating','B'), rP = val(c,'rating','P'), rO = val(c,'rating','O');
-  const plats = S.an.map(d=>+d.plat);
-  const xmax = Math.max(rO, ...(plats.length?plats:[0]), S.be??0, 1)*1.15;
-  const pos = x => Math.min(100, x/xmax*100);
-  for(const s of SC){ const el=document.getElementById('c-'+s); if(el) el.textContent = nf(S.R[s].u.c*100,0)+'%'; }
-  const ch = document.getElementById('c-hint'); if(ch) ch.textContent = S.an.length ? `По сигналу у соседей аналогов замещение ≈ ${nf(S.anCannib*100,0)}% (медиана, грубая оценка)` : '';
-  const sh = document.getElementById('subs-hint'); if(sh && Math.abs(u.subTot-100)>0.5) sh.innerHTML = `<span class="bad">Доли в сумме ${nf(u.subTot,0)}%, расчёт нормирует их к 100%.</span>`;
-
-  let head;
-  if(S.be===null) head = `<span class="bad">Порога нет:</span> в базовом сценарии каждая проданная штука в среднем уменьшает маржу (Δm = ${rub(u.dm)}). Объём не поможет — нужно менять цену, себестоимость или ожидания по замещению.`;
-  else head = `Порог — <b>${nf(S.be,1)}</b> заказа на 100. ${S.an.length?`Его прошли <b>${S.pass} из ${S.an.length}</b> похожих запусков.`:'Похожих запусков в базе нет.'} Базовая оценка <b>${nf(rB,1)}</b> — ${rB>=S.be?'<span class="good">выше порога</span>':'<span class="bad">ниже порога</span>'}.`;
-  const pLine = `<p class="small" style="margin:8px 0 0">Если всё пойдёт по пессимистичному сценарию (замещение, себестоимость, списания): Δm = <b class="${sgn(S.R.P.u.dm)}">${rub(S.R.P.u.dm)}</b> на штуку, ${S.beP===null?'<b class="bad">порога нет — каждая продажа в минус</b>':`порог <b>${nf(S.beP,1)}</b> заказа на 100 при ожидаемых ${nf(rP,1)}`}.</p>`;
+const segHTML = (name,cur) => SC.map(s=>`<button type="button" data-seg="${name}" data-s="${s}" class="${s===cur?'on':''}">${SCS[s]}</button>`).join('');
+function resultsHTML(c, s, segName){
+  const {r, miss, used} = resolve(c);
+  if(miss.length) return `<div class="card"><h2>Чтобы увидеть расчёт, заполните</h2><ul>${miss.map(m=>`<li>${esc(m)}</li>`).join('')}</ul><p class="mut small">Или отметьте «Не знаем» у отдельных полей — подставится базовое значение.</p>${segName==='calc'?'<button type="button" id="fillall">Взять базовые для всех незаполненных</button>':''}</div>`;
+  const S = summary(r,s), Rs = S.R[s], u = Rs.u, rat = S.rat;
+  const plats = S.an.map(d=>+d.plat), xmax = Math.max(V(r,'rating','O'), ...(plats.length?plats:[0]), S.be??0, 1)*1.15, pos = x => Math.min(100,x/xmax*100);
+  let head = S.be===null
+    ? `<span class="bad">Порога нет.</span> В этом сценарии каждая продажа в среднем уменьшает маржу пиццерии (${rub(u.dm)} на штуку). Объём не поможет — нужно менять цену, себестоимость или ожидания по замене.`
+    : `Порог — <b>${nf(S.be,1)}</b> заказа на 100. ${S.an.length?`Его прошли <b>${S.pass} из ${S.an.length}</b> похожих запусков.`:'Похожих запусков в базе нет.'} Ожидаемый рейтинг <b>${nf(rat,1)}</b> — ${rat>=S.be?'<span class="good">выше порога</span>':'<span class="bad">ниже порога</span>'}.`;
   const warn = [];
-  if(S.an.length && S.above===S.an.length && rB>0) warn.push('Базовая оценка рейтинга выше, чем у всех аналогов. Проверьте, не оптимистична ли она.');
-  if(S.an.length && S.an.length<3) warn.push(`Аналогов всего ${S.an.length} — сравнение ненадёжно. Ослабьте фильтр.`);
-  const wl = B.cl.filter(k=>k.waste>0); if(wl.length) warn.push(`Минимальная партия не успевает продаваться за срок хранения в кластерах: ${wl.map(k=>esc(k.name)).join(', ')}. Это добавляет списания.`);
-  const smallBad = B.cl.filter(k=>k.monthly<0); if(smallBad.length) warn.push(`На плато в минусе каждый месяц: ${smallBad.map(k=>esc(k.name)).join(', ')}.`);
-  if(+c.f.B>10 && !c.marketing) warn.push('Доля новых заказов выше 10% без рекламы выглядит смело.');
-
-  const fa = c.fA || {};
-  const dots = S.an.map(d=>`<span title="${esc(d.name)}: ${nf(+d.plat,1)}" style="position:absolute;left:${pos(+d.plat)}%;top:22px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:${S.be!==null&&+d.plat>=S.be?'var(--good)':'var(--mut)'};border:2px solid var(--card)"></span>`).join('');
-  const mk = (x,l,col,top) => `<span style="position:absolute;left:${pos(x)}%;top:${top}px;transform:translateX(-50%);font-size:12px;font-weight:700;color:${col};white-space:nowrap">${l}</span>`;
-  const strip = `<div style="position:relative;height:96px;margin:14px 6px 4px">
+  if(used.length) warn.push('Взяты базовые значения: '+used.map(esc).join(', ')+'.');
+  if(S.an.length && S.above===S.an.length) warn.push('Ожидаемый рейтинг выше, чем у всех похожих запусков. Проверьте, не оптимистичен ли он.');
+  if(S.an.length && S.an.length<3) warn.push(`Похожих запусков всего ${S.an.length} — сравнение ненадёжно. Ослабьте фильтр ниже.`);
+  if(u.a+u.f>1) warn.push('a + f больше 100%: замена считается нулевой.');
+  if(!r.subsNeutral && Math.abs(u.subTot-100)>0.5 && u.c>0) warn.push(`Доли замещаемых позиций в сумме ${nf(u.subTot,0)}%, расчёт приводит их к 100%.`);
+  const wl = Rs.cl.filter(k=>k.waste>0); if(wl.length) warn.push(`Минимальная партия не успевает продаваться за срок хранения: ${wl.map(k=>esc(k.name)).join(', ')}. Это добавляет списания.`);
+  const neg = Rs.cl.filter(k=>k.monthly<0); if(neg.length) warn.push(`На плато в минусе каждый месяц: ${neg.map(k=>esc(k.name)).join(', ')}.`);
+  if(V(r,'f','B')>10 && !r.marketing) warn.push('Больше 10% заказов ради новинки без рекламы выглядит смело.');
+  const fa = c.fA||{};
+  const dots = S.an.map(d=>`<span title="${esc(d.name)}: ${nf(+d.plat,1)}" style="position:absolute;left:${pos(+d.plat)}%;top:22px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:${S.be!==null&&+d.plat>=S.be?'var(--good)':'#6b6b75'};border:2px solid var(--card)"></span>`).join('');
+  const mk = (x,l,col) => `<span style="position:absolute;left:${pos(x)}%;top:44px;transform:translateX(-50%);font-size:12px;font-weight:700;color:${col};white-space:nowrap">${l}</span>`;
+  const strip = `<div style="position:relative;height:84px;margin:16px 6px 0">
     <div style="position:absolute;left:0;right:0;top:27px;height:2px;background:var(--line)"></div>
-    ${S.be!==null?`<div style="position:absolute;left:${pos(S.be)}%;top:4px;bottom:22px;width:3px;margin-left:-1.5px;background:var(--acc)"></div><span style="position:absolute;left:${pos(S.be)}%;top:0;padding-left:6px;font-size:12px;font-weight:700;color:var(--acc);white-space:nowrap">порог ${nf(S.be,1)}</span>`:''}
-    ${dots}
-    ${mk(rP,'П','var(--mut)',46)}${mk(rB,'Б '+nf(rB,1),'var(--ink)',46)}${mk(rO,'О','var(--mut)',46)}
-    <span style="position:absolute;left:0;bottom:0;font-size:12px" class="mut">0</span><span style="position:absolute;right:0;bottom:0;font-size:12px" class="mut">${nf(xmax,1)} заказов на 100</span>
-  </div>
-  <div class="small mut">Точки — плато похожих запусков (цветные прошли порог). Буквы — ваши сценарии.</div>
-  <div class="filters small">Похожие:
-    <label class="chk"><input type="checkbox" data-fa="type" ${fa.type?'checked':''}> тот же тип (${esc(tName(c.type))})</label>
-    <label class="chk"><input type="checkbox" data-fa="mkt" ${fa.mkt?'checked':''}> та же реклама</label>
-    <label class="chk"><input type="checkbox" data-fa="cat" ${fa.cat?'checked':''}> та же категория</label></div>`;
-
-  const maxAbs = Math.max(...SC.map(s=>Math.abs(S.R[s].sys)), ...SC.map(s=>Math.abs(S.R[s].fr)), 1);
-  const bar = (v) => `<div style="position:relative;height:14px;background:light-dark(#eef1fb,#1a2347);border-radius:7px"><div style="position:absolute;top:0;bottom:0;${v>=0?'left:50%':'right:50%'};width:${Math.abs(v)/maxAbs*50}%;background:${v>=0?'var(--good)':'var(--bad)'};border-radius:7px"></div><div style="position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mut)"></div></div>`;
-  const scen = `<table><thead><tr><th>Сценарий</th><th>Франчайзи, сеть</th><th style="width:34%"></th><th>УК</th><th>Система</th><th>Окупаемость</th></tr></thead><tbody>
-    ${SC.map(s=>{const r=S.R[s];return `<tr><td>${SCN[s]}</td><td class="${sgn(r.fr)}" style="white-space:nowrap">${mln(r.fr)}</td><td>${bar(r.fr)}</td><td class="${sgn(r.uk)}" style="white-space:nowrap">${mln(r.uk)}</td><td class="${sgn(r.sys)}" style="white-space:nowrap"><b>${mln(r.sys)}</b></td><td>${r.pay?r.pay+' мес':'> '+r.H+' мес'}</td></tr>`}).join('')}
-  </tbody></table><div class="small mut">За ${B.H} мес. Окупаемость — по системе, с учётом всех запусковых затрат.</div>`;
-
-  const wf = [['Цена без НДС',u.pEx],['Ингредиенты',-u.food],['Упаковка',-u.pack],['Труд',-u.labor],['Списания',-u.wo],['Роялти и сбор',-u.ry]];
-  const wmax = Math.max(u.pEx,1);
-  const unitT = `<div style="display:grid;gap:4px">${wf.map(([l,v])=>`<div style="display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px"><span>${l}</span><div style="height:12px;border-radius:6px;width:${Math.abs(v)/wmax*100}%;background:${v>=0?'var(--blue)':'var(--acc)'}"></div><span style="text-align:right">${rub(v)}</span></div>`).join('')}
-    <div style="display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:8px;font-weight:700;border-top:1px solid var(--line);padding-top:4px"><span>Маржа m</span><span></span><span style="text-align:right" class="${sgn(u.m)}">${rub(u.m)}</span></div></div>
-    <table style="margin-top:10px"><tbody>
-      <tr><td>Маржа замещаемого, на штуку новинки</td><td>${rub(u.lostM)}</td></tr>
-      <tr><td>a · m (добавлен к заказу, ${nf(u.a*100,0)}%)</td><td>${rub(u.a*u.m)}</td></tr>
-      <tr><td>c · (m − замещённое) (${nf(u.c*100,0)}%)</td><td class="${sgn(u.m-u.lostM)}">${rub(u.c*(u.m-u.lostM))}</td></tr>
-      <tr><td>f · (m + корзина) (${nf(u.f*100,0)}%)</td><td>${rub(u.f*(u.m+u.bM))}</td></tr>
-      <tr><td><b>Δm — прирост маржи франчайзи на штуку</b></td><td class="${sgn(u.dm)}"><b>${rub(u.dm)}</b></td></tr>
-    </tbody></table>`;
-
-  const clT = `<table class="stack"><thead><tr><th>Кластер</th><th>Пиццерий</th><th>Штук в месяц</th><th>Прибыль в месяц на плато</th><th>За горизонт</th><th>Порог</th></tr></thead><tbody>
-    ${B.cl.map((k,i)=>{ const beK = clusterBE(c,i); return `<tr><td>${esc(k.name)}</td><td>${nf(k.n)}</td><td>${nf(k.units,0)}</td><td class="${sgn(k.monthly)}">${rub(k.monthly)}</td><td class="${sgn(k.profit)}">${rub(k.profit)}</td><td>${beK===null?'нет':nf(beK,1)}</td></tr>`}).join('')}
-  </tbody></table><div class="small mut">Базовый сценарий, на одну пиццерию. Порог — рейтинг на плато, при котором пиццерия этого кластера выходит в ноль за горизонт.</div>`;
-
-  const T=(+c.trialT||0)/100, q=(+c.repeatQ||0)/100;
-  const needR = (S.be!==null && T>0 && q>0) ? S.be/(100*T*q) : null;
-  const trialT = S.be===null ? '<p class="mut">Порога нет — перевод в повтор не имеет смысла.</p>' :
-    `<p>Если продукт попробуют <b>${nf(T*100,0)}%</b> клиентов, а у тех, кто к нему возвращается, он будет в <b>${nf(q*100,0)}%</b> заказов, для порога нужно, чтобы возвращался ${needR===null?'—':needR>1?'<span class="bad">больше 100% попробовавших — при таких пробе и частоте порог недостижим</span>':`<b>${nf(needR*100,0)}%</b> попробовавших`}.</p>`;
-
-  const hm = heatmap(c,xmax);
-  const opp = `<p>Инкрементальная маржа на 100 заказов: <b>${rub(S.per100)}</b> против медианы аналогов <b>${rub(S.anPer100)}</b>${Number.isFinite(S.anPer100)?(S.per100>=S.anPer100?' — <span class="good">сильнее типичного запуска</span>':' — <span class="bad">слабее типичного запуска</span>'):''}.</p>`;
-  const exitL = `<p class="small mut">* Если снимем после пилота: −${rub(+c.exitCost||0)} на пиццерию (в итог не входит).</p>`;
-
-  document.getElementById('res').innerHTML = `
-    <style>.rc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}.rc h3{margin-bottom:8px}.big{font-family:"Red Hat Display",system-ui,sans-serif;font-size:clamp(20px,2.6vw,26px);line-height:1.25}.warn{border-left:4px solid var(--sun);padding:6px 10px;margin:8px 0 0;font-size:14px;background:light-dark(#fffbe0,#2a2710)}</style>
-    <div class="rc"><div class="big">${head}</div>${pLine}${strip}${warn.map(w=>`<div class="warn">${w}</div>`).join('')}</div>
-    <div class="rc"><h3>Результат по сценариям</h3><div class="scroll">${scen}</div></div>
-    <div class="rc"><h3>Экономика одной штуки (базовый)</h3>${unitT}</div>
-    <div class="rc"><h3>По кластерам пиццерий</h3>${clT}</div>
-    <div class="rc"><h3>Карта: объём × инкрементальность</h3><p class="small mut" style="margin-top:0">Прибыль франчайзи по сети за горизонт, млн ₽. По горизонтали — рейтинг на плато, по вертикали — доля продаж, которые не заменяют другие позиции (a + f). Остальное — базовый сценарий. Рамка — ваш базовый сценарий.</p>${hm}</div>
-    <div class="rc"><h3>Проба и повтор</h3>${trialT}</div>
-    <div class="rc"><h3>Альтернативные издержки</h3>${opp}${exitL}</div>`;
+    ${S.be!==null?`<div style="position:absolute;left:${pos(S.be)}%;top:6px;height:44px;width:3px;margin-left:-1.5px;background:var(--acc)"></div><span style="position:absolute;left:${pos(S.be)}%;top:0;padding-left:7px;font-size:12px;font-weight:700;color:var(--acc);white-space:nowrap">порог ${nf(S.be,1)}</span>`:''}
+    ${dots}${mk(rat,'ожидаем '+nf(rat,1),'var(--ink)')}
+    <span style="position:absolute;left:0;bottom:0;font-size:12px" class="mut">0</span><span style="position:absolute;right:0;bottom:0;font-size:12px" class="mut">${nf(xmax,1)} заказов на 100</span></div>
+    <div class="small mut">Точки — рейтинг похожих прошлых запусков на плато (зелёные прошли порог).</div>
+    ${segName==='calc'?`<div class="toolbar small" style="margin:8px 0 0">Похожие:
+      <label class="unk"><input type="checkbox" data-fa="type" ${fa.type?'checked':''}> тот же тип</label>
+      <label class="unk"><input type="checkbox" data-fa="mkt" ${fa.mkt?'checked':''}> та же реклама</label>
+      <label class="unk"><input type="checkbox" data-fa="cat" ${fa.cat?'checked':''}> та же категория</label></div>`:''}`;
+  const kpi = (l,v,cls='') => `<div style="background:var(--card2);border-radius:14px;padding:10px 12px"><div class="small mut">${l}</div><div style="font-size:22px;font-weight:700" class="${cls}">${v}</div></div>`;
+  const kpis = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px">
+    ${kpi('Итог системы',mln(Rs.sys),sgn(Rs.sys))}${kpi('Пиццерии, сеть',mln(Rs.fr),sgn(Rs.fr))}${kpi('УК',mln(Rs.uk),sgn(Rs.uk))}${kpi('Окупаемость',Rs.pay?Rs.pay+' мес':'> '+Rs.H+' мес')}${kpi('Прирост маржи на штуку',rub(u.dm),sgn(u.dm))}</div>
+    <div class="small mut" style="margin-top:6px">За ${Rs.H} мес, сценарий «${SCN[s]}».</div>`;
+  const maxAbs = Math.max(...SC.map(x=>Math.abs(S.R[x].sys)),1);
+  const bar = v => `<div style="position:relative;height:12px;background:var(--card2);border-radius:6px"><div style="position:absolute;top:0;bottom:0;${v>=0?'left:50%':'right:50%'};width:${Math.abs(v)/maxAbs*50}%;background:${v>=0?'var(--good)':'var(--bad)'};border-radius:6px"></div><div style="position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mut)"></div></div>`;
+  const scen = `<table><thead><tr><th>Сценарий</th><th>Пиццерии</th><th>УК</th><th>Система</th><th style="width:30%"></th></tr></thead><tbody>
+    ${SC.map(x=>{const q=S.R[x];return `<tr style="${x===s?'background:var(--card2)':''}"><td>${SCN[x]}</td><td class="${sgn(q.fr)}" style="white-space:nowrap">${mln(q.fr)}</td><td class="${sgn(q.uk)}" style="white-space:nowrap">${mln(q.uk)}</td><td class="${sgn(q.sys)}" style="white-space:nowrap"><b>${mln(q.sys)}</b></td><td>${bar(q.sys)}</td></tr>`}).join('')}</tbody></table>`;
+  const wf = [['Цена без НДС',u.pEx],['Ингредиенты',-u.food],['Упаковка',-u.pack],['Труд',-u.labor],['Списания',-u.wo],['Роялти и сбор',-u.ry]], wmax = Math.max(u.pEx,1);
+  const row3 = 'display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px';
+  const unitT = `<div style="display:grid;gap:5px">${wf.map(([l,v])=>`<div style="${row3}"><span>${l}</span><div style="height:12px;border-radius:6px;width:${Math.abs(v)/wmax*100}%;background:${v>=0?'#8e8e99':'var(--acc)'}"></div><span style="text-align:right">${rub(v)}</span></div>`).join('')}
+    <div style="${row3};font-weight:700;border-top:1px solid var(--line);padding-top:5px"><span>Маржа m</span><span></span><span style="text-align:right" class="${sgn(u.m)}">${rub(u.m)}</span></div></div>
+    <table style="margin-top:12px"><tbody>
+     <tr><td>Добавили к заказу, a = ${nf(u.a*100,0)}%</td><td>${rub(u.a*u.m)}</td></tr>
+     <tr><td>Заменили другое, c = ${nf(u.c*100,0)}% (маржа заменённого ${rub(u.lostM)})</td><td class="${sgn(u.m-u.lostM)}">${rub(u.c*(u.m-u.lostM))}</td></tr>
+     <tr><td>Заказ ради новинки, f = ${nf(u.f*100,0)}%</td><td>${rub(u.f*(u.m+u.bM))}</td></tr>
+     <tr><td><b>Прирост маржи пиццерии на штуку</b></td><td class="${sgn(u.dm)}"><b>${rub(u.dm)}</b></td></tr></tbody></table>`;
+  const clT = `<table class="stack"><thead><tr><th>Кластер</th><th>Пиццерий</th><th>Штук в месяц</th><th>В месяц на плато</th><th>За горизонт</th><th>Порог</th></tr></thead><tbody>
+    ${Rs.cl.map((k,i)=>{ const b=solve(x=>run(r,s,{rating:x}).cl[i].profit); return `<tr><td>${esc(k.name)}</td><td>${nf(k.n)}</td><td>${nf(k.units,0)}</td><td class="${sgn(k.monthly)}">${rub(k.monthly)}</td><td class="${sgn(k.profit)}">${rub(k.profit)}</td><td>${b===null?'нет':nf(b,1)}</td></tr>`}).join('')}</tbody></table>
+    <div class="small mut">На одну пиццерию. Порог — рейтинг, при котором пиццерия кластера выходит в ноль за горизонт.</div>`;
+  const T=(r.trialT||0)/100, q=(r.repeatQ||0)/100, need = (S.be!==null && T>0 && q>0) ? S.be/(100*T*q*r.count) : null;
+  const trial = S.be===null ? '<p class="mut">Порога нет — перевод в повтор не имеет смысла.</p>' : (T>0&&q>0) ?
+    `<p>Если продукт попробуют <b>${nf(T*100,0)}%</b> клиентов, а вернувшиеся будут брать его в <b>${nf(q*100,0)}%</b> заказов, для выхода в ноль должны вернуться ${need>1?'<span class="bad">больше 100% попробовавших — при таких пробе и частоте порог недостижим</span>':`<b>${nf(need*100,0)}%</b> попробовавших`}.</p>` : '<p class="mut">Заполните «Сколько клиентов попробуют» и «Как часто берут вернувшиеся».</p>';
+  const opp = `<p>Прирост маржи на 100 заказов: <b>${rub(S.per100)}</b> против <b>${rub(S.anPer100)}</b> у типичного похожего запуска${Number.isFinite(S.anPer100)?(S.per100>=S.anPer100?' — <span class="good">сильнее типичного</span>':' — <span class="bad">слабее типичного</span>'):''}.</p><p class="small mut">Если снимем после пилота: −${rub(r.exitCost||0)} на пиццерию (в итог не входит).</p>`;
+  return `<div class="card">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><span class="small mut">Сценарий</span><div class="seg">${segHTML(segName,s)}</div></div>
+      <div style="font-size:clamp(19px,2.2vw,23px);line-height:1.3">${head}</div>${strip}${kpis}
+      ${warn.map(w=>`<div style="border-left:3px solid var(--warn);padding:6px 10px;margin-top:8px;font-size:14px;background:#2a2413;border-radius:0 8px 8px 0">${w}</div>`).join('')}</div>
+    <div class="card" style="margin-top:12px"><h3>Все сценарии</h3><div class="scroll">${scen}</div></div>
+    <div class="card" style="margin-top:12px"><h3>Экономика одной штуки</h3>${unitT}</div>
+    <div class="card" style="margin-top:12px"><h3>По кластерам пиццерий</h3>${clT}</div>
+    <div class="card" style="margin-top:12px"><h3>Карта: рейтинг × доля без замены</h3><p class="small mut" style="margin-top:4px">Прибыль пиццерий по сети за горизонт, млн ₽. По горизонтали — рейтинг на плато, по вертикали — доля продаж, которые ничего не заменяют (a + f). Рамка — ваши значения.</p>${heat(r,s,xmax)}</div>
+    <div class="card" style="margin-top:12px"><h3>Проба и повтор</h3>${trial}</div>
+    <div class="card" style="margin-top:12px"><h3>Альтернативные издержки</h3>${opp}</div>`;
 }
-function clusterBE(c,i){
-  const f = r => run(c,'B',{rating:r}).cl[i].profit;
-  if(f(100)<0) return null; if(f(0)>=0) return 0;
-  let lo=0,hi=100; for(let j=0;j<40;j++){const m=(lo+hi)/2; if(f(m)>=0) hi=m; else lo=m;} return hi;
-}
-function heatmap(c,xmax){
-  const xs = Array.from({length:8},(_,i)=>+(xmax*(i+1)/8).toFixed(1));
-  const ys = [100,80,60,40,20,0];
-  const aB=+c.a.B, fB=+c.f.B, tot=aB+fB, shareF = tot>0? fB/tot : 0;
-  const vals = ys.map(y=>xs.map(x=>run(c,'B',{rating:x,a:y*(1-shareF),f:y*shareF}).fr));
-  const mx = Math.max(...vals.flat().map(Math.abs),1);
-  const rB = val(c,'rating','B'), xi = xs.reduce((b,x,i)=>Math.abs(x-rB)<Math.abs(xs[b]-rB)?i:b,0), yi = ys.reduce((b,y,i)=>Math.abs(y-tot)<Math.abs(ys[b]-tot)?i:b,0);
-  const col = v => { const t=Math.min(1,Math.abs(v)/mx); return v>=0 ? `color-mix(in srgb, var(--good) ${15+t*75}%, transparent)` : `color-mix(in srgb, var(--bad) ${15+t*75}%, transparent)`; };
+function heat(r,s,xmax){
+  const xs = Array.from({length:8},(_,i)=>+(xmax*(i+1)/8).toFixed(1)), ys = [100,80,60,40,20,0];
+  const aS = V(r,'a',s), fS = V(r,'f',s), tot = aS+fS, shF = tot>0 ? fS/tot : 0;
+  const vals = ys.map(y=>xs.map(x=>run(r,s,{rating:x,a:y*(1-shF),f:y*shF}).fr)), mx = Math.max(...vals.flat().map(Math.abs),1);
+  const rat = V(r,'rating',s), xi = xs.reduce((b,x,i)=>Math.abs(x-rat)<Math.abs(xs[b]-rat)?i:b,0), yi = ys.reduce((b,y,i)=>Math.abs(y-tot)<Math.abs(ys[b]-tot)?i:b,0);
+  const col = v => `color-mix(in srgb, ${v>=0?'var(--good)':'var(--bad)'} ${12+Math.min(1,Math.abs(v)/mx)*60}%, transparent)`;
   return `<div class="scroll"><table style="font-size:13px;min-width:520px"><thead><tr><th>a+f \\ рейтинг</th>${xs.map(x=>`<th style="text-align:center">${nf(x,1)}</th>`).join('')}</tr></thead><tbody>
-    ${ys.map((y,j)=>`<tr><td>${y}%</td>${vals[j].map((v,i)=>`<td style="text-align:center;background:${col(v)};${i===xi&&j===yi?'outline:3px solid var(--ink);outline-offset:-3px;font-weight:700':''}">${nf(v/1e6,1)}</td>`).join('')}</tr>`).join('')}
-  </tbody></table></div>`;
+    ${ys.map((y,j)=>`<tr><td>${y}%</td>${vals[j].map((v,i)=>`<td style="text-align:center;background:${col(v)};${i===xi&&j===yi?'outline:2px solid var(--ink);outline-offset:-2px;font-weight:700':''}">${nf(v/1e6,1)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
-/* ---------- compare ---------- */
-function renderCmp(){
-  const rows = state.cands.map(c=>({c,S:summary(c)}));
-  document.getElementById('cmp').innerHTML = `<table class="stack"><thead><tr><th>Кандидат</th><th>Δm на штуку</th><th>Рейтинг Б</th><th>Порог Б / П</th><th>Прошли аналоги</th><th>Система П / Б / О, млн ₽</th><th>Окупаемость Б</th><th>Маржа на 100 заказов</th><th>Бренд / кухня</th><th>Верим в</th></tr></thead><tbody>
-    ${rows.map(({c,S})=>`<tr><td><b>${esc(c.name)}</b><br><span class="tag">${esc(tName(c.type))}${c.marketing?' · с рекламой':''}</span></td>
-      <td class="${sgn(S.R.B.u.dm)}">${rub(S.R.B.u.dm)}</td><td>${nf(val(c,'rating','B'),1)}</td><td>${S.be===null?'<span class="bad">нет</span>':nf(S.be,1)} / ${S.beP===null?'<span class="bad">нет</span>':nf(S.beP,1)}</td>
-      <td>${S.an.length?`${S.pass} из ${S.an.length}`:'—'}</td>
-      <td>${SC.map(s=>`<span class="${sgn(S.R[s].sys)}">${nf(S.R[s].sys/1e6,1)}</span>`).join(' / ')}</td>
-      <td>${S.R.B.pay?S.R.B.pay+' мес':'> '+S.R.B.H+' мес'}</td>
-      <td>${rub(S.per100)}<br><span class="small mut">медиана аналогов ${rub(S.anPer100)}</span></td>
-      <td>${esc(c.brand)} / ${esc(c.ops)}</td>
-      <td><div class="belief">${['P','B','O'].map(s=>`<button type="button" data-belief="${esc(c.id)}:${s}" style="padding:4px 10px;min-height:36px;${c.belief===s?'background:var(--acc);color:#fff;border-color:var(--acc)':''}">${SCN[s]}</button>`).join('')}</div></td></tr>`).join('')}
-  </tbody></table><p class="small mut">Бренд — конфликт с позиционированием (0–3), кухня — сложность (1–5). «Верим в» — оценка экспертов, сохраняется вместе с кандидатом.</p>`;
+/* ---------- state ---------- */
+let state = {draft:blank(), editing:null, dirty:false, scen:'B', listScen:'B', detailScen:'B'};
+let items = [], listLoaded = false, view = 'calc', ignoreHash = false, pendingGo = null;
+
+/* ---------- calculator inputs ---------- */
+function fieldHTML(c,f){
+  const k=f.k;
+  if(k==='__c') return `<div class="fld"><div class="l">c — заменили другую позицию <span class="u">= 100% − a − f</span></div><div class="trio" style="margin-top:6px">${SC.map(s=>`<div><span>${SCN[s]}</span><b id="c-${s}" class="cpill">—</b></div>`).join('')}</div><div class="h" id="c-hint" style="margin-top:6px"></div></div>`;
+  if(f.when==='app' && !c.app) return '';
+  const unk = !f.noUnk && !!c.unk?.[k];
+  const d = DEF[k], dTxt = d ? (d.analog ? 'по похожим запускам' : d.neutral ? 'замена нейтральна' : d.pct ? `${nf(d.v.B*100,0)}% от цены без НДС` : typeof d.v==='object' ? `${d.v.P} / ${d.v.B} / ${d.v.O}` : (+d.v).toLocaleString('ru-RU',{maximumFractionDigits:2})) : '';
+  const unkBox = (!f.noUnk && f.kind!=='sel') ? `<label class="unk"><input type="checkbox" id="u-${k}" data-unk="${k}" ${unk?'checked':''}> Не знаем — взять базовое${dTxt?` (${esc(dTxt)})`:''}</label>` : '';
+  const head = `<div class="l">${esc(f.l)} ${f.u?`<span class="u">${esc(f.u)}</span>`:''}</div><div class="h">${esc(f.h)}</div>`;
+  if(f.kind==='subs') return `<div class="fld">${head}${unk?'':`<div class="scroll"><table class="subs"><thead><tr><th>Позиция</th><th>Доля, %</th><th>Цена, ₽</th><th>Маржа, ₽</th><th>Штук за 1</th><th></th></tr></thead><tbody>
+      ${c.subs.map((b,i)=>`<tr><td><input id="sb-${i}-name" data-sub="${i}" data-sf="name" value="${esc(b.name)}" placeholder="Додстер" aria-label="Позиция"></td>${[['share','45'],['price','219'],['margin','110'],['ratio','1']].map(([sf,ph])=>`<td><input type="number" step="any" inputmode="decimal" id="sb-${i}-${sf}" data-sub="${i}" data-sf="${sf}" value="${esc(b[sf])}" placeholder="${ph}" aria-label="${sf}"></td>`).join('')}<td><button type="button" class="sm" data-delsub="${i}" aria-label="Удалить строку">×</button></td></tr>`).join('')}
+      </tbody></table></div><button type="button" class="sm" id="addsub" style="margin-top:6px">+ позиция</button>`}${unkBox}</div>`;
+  if(f.kind==='sel') return `<div class="fld">${head}<select id="f-${k}" data-k="${k}">${f.opts.map(o=>`<option value="${o[0]}" ${String(c[k])===String(o[0])?'selected':''}>${esc(o[1])}</option>`).join('')}</select></div>`;
+  if(f.kind==='scen') return `<div class="fld">${head}<div class="trio">${SC.map(s=>`<div><span>${SCN[s]}</span><input type="number" step="any" inputmode="decimal" id="f-${k}-${s}" data-k="${k}" data-s="${s}" value="${esc(c[k]?.[s])}" placeholder="${s==='B'?(f.ex?'напр. '+f.ex:''):'= базовый'}" ${unk?'disabled':''} aria-label="${esc(f.l)}: ${SCN[s]}"></div>`).join('')}</div>${unkBox}</div>`;
+  return `<div class="fld">${head}<input type="number" step="any" inputmode="decimal" id="f-${k}" data-k="${k}" value="${esc(c[k])}" placeholder="${f.ex?'напр. '+esc(f.ex):'пусто — 0'}" ${unk?'disabled':''} aria-label="${esc(f.l)}">${unkBox}</div>`;
+}
+function renderInputs(){
+  const c = state.draft;
+  const sel = (id,k,opts) => `<select id="${id}" data-k="${k}">${opts.map(o=>`<option value="${o[0]}" ${String(c[k])===String(o[0])?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
+  const what = `<details class="grp card" open><summary>Что запускаем</summary>
+    <div class="fld"><label class="l" for="f-name">Название</label><div class="h">Как расчёт будет называться в списке.</div><input id="f-name" data-k="name" value="${esc(c.name)}" placeholder="напр. Хот-дог классический"></div>
+    <div class="fld"><div class="l">Тип запуска</div><div class="h">От типа зависит, с какими прошлыми запусками сравниваем.</div>
+      <div class="types">${TYPES.map(t=>`<label><input type="radio" name="ltype" data-k="type" value="${t[0]}" ${c.type===t[0]?'checked':''}><b>${esc(t[1])}</b><span>${esc(t[2])}</span></label>`).join('')}</div></div>
+    ${c.type==='line'?`<div class="fld"><label class="l" for="f-count">Сколько позиций в линейке</label><div class="h">Цену, себестоимость и рейтинг ниже вводите в среднем на одну позицию; затраты на запуск — на всю линейку.</div><input type="number" id="f-count" data-k="count" value="${esc(c.count)}"></div>`:''}
+    <div class="two"><div class="fld"><label class="l" for="f-category">Категория</label>${sel('f-category','category',CATS)}</div>
+      <div class="fld"><label class="l" for="f-brand">Конкуренция с пиццей</label>${sel('f-brand','brand',BRAND)}</div>
+      <div class="fld"><label class="l" for="f-ops">Сложность для кухни</label>${sel('f-ops','ops',OPS)}</div>
+      <div class="fld"><label class="l" for="f-belief">Во что верят эксперты</label>${sel('f-belief','belief',BELIEF)}</div></div>
+    <label class="chk"><input type="checkbox" id="f-marketing" data-k="marketing" ${c.marketing?'checked':''}><span><b style="font-weight:500">Будет рекламная поддержка</b><br><span class="small mut">Влияет на то, с какими запусками сравниваем, и на долю новых заказов.</span></span></label>
+    <label class="chk"><input type="checkbox" id="f-app" data-k="app" ${c.app?'checked':''}><span><b style="font-weight:500">Нужна доработка приложения</b><br><span class="small mut">Новый раздел, особая карточка, конструктор. Обычная карточка в существующей категории доработки не требует.</span></span></label>
+    <div class="fld"><label class="l" for="f-note">Заметка</label><div class="h">Допущения, риски поставщика, вопросы.</div><textarea id="f-note" data-k="note" rows="3">${esc(c.note)}</textarea></div>
+  </details>`;
+  $('inputs').innerHTML = what + GROUPS.map(g=>`<details class="grp card" ${g.closed?'':'open'}><summary>${esc(g.t)}</summary>${g.intro?`<p class="intro">${esc(g.intro)}</p>`:''}${g.f.map(f=>fieldHTML(c,f)).join('')}</details>`).join('');
+}
+function renderCalc(){
+  const c = state.draft, ed = state.editing;
+  $('calc-title').textContent = ed ? 'Изменение расчёта' : 'Новый расчёт';
+  $('calc-sub').innerHTML = ed ? `Открыт сохранённый расчёт «${esc(c.name)}»${ed.source==='git'?` (<code>${esc(ed.file)}</code>)`:' (сохранён только в этом браузере)'}. После правок нажмите «Сохранить».` : 'Заполните поля слева — расчёт справа обновляется сразу. Если значение неизвестно, отметьте «Не знаем»: подставится базовое.';
+  renderInputs(); renderRes();
+}
+function renderRes(){
+  const c = state.draft;
+  $('res').innerHTML = resultsHTML(c, state.scen, 'calc');
+  const {r} = resolve(c);
+  for(const s of SC){ const el=$('c-'+s); if(el){ const a=V(r,'a',s)||0, f=V(r,'f',s)||0; el.textContent = nf(Math.max(0,100-a-f),0)+'%'; } }
+  const ch = $('c-hint'); if(ch){ const an=analogs(c); ch.textContent = an.length ? `По сигналу у «соседей» похожих запусков на замену приходилось около ${nf(median(an.map(cannibShare))*100,0)}% (грубая оценка).` : ''; }
 }
 
-/* ---------- base ---------- */
-function renderDB(){
-  const t=document.getElementById('bf-type').value, k=document.getElementById('bf-cat').value, m=document.getElementById('bf-mkt').value;
-  const rows = DB.filter(d=>(!t||d.type===t)&&(!k||d.cat===k)&&(m===''||(!!d.mkt)===(m==='1')));
-  document.getElementById('dbt').innerHTML = `<div class="small mut" style="margin-bottom:6px">Тестовые данные · ${rows.length} из ${DB.length} · медиана плато ${nf(median(rows.map(d=>+d.plat)),1)}</div><div class="scroll"><table class="stack"><thead><tr><th>Продукт</th><th>Категория</th><th>Тип</th><th>Реклама</th><th>Запуск</th><th>Цена</th><th>Маржа</th><th>2 нед</th><th>4 нед</th><th>Плато</th><th>Сосед</th><th>Δ соседа, п.п.</th><th>Статус</th></tr></thead><tbody>
-    ${rows.map(d=>`<tr><td>${esc(d.name)}</td><td>${esc(cName(d.cat))}</td><td>${esc(tName(d.type))}</td><td>${d.mkt?'да':'нет'}</td><td>${esc(d.launch)}</td><td>${rub(+d.price)}</td><td>${rub(+d.margin)}</td><td>${nf(+d.w2,1)}</td><td>${nf(+d.w4,1)}</td><td><b>${nf(+d.plat,1)}</b></td><td>${esc(d.neighbor)}</td><td>${nf(+d.dn,1)}</td><td>${esc(d.status)}</td></tr>`).join('')}
-  </tbody></table></div>`;
-}
-
-/* ---------- state & events ---------- */
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
-function refresh(){ renderRes(); renderCmp(); save(); }
-function full(){ renderCands(); renderInputs(); refresh(); }
-
-document.addEventListener('input', e=>{
-  const el=e.target, c=cur(); if(!c) return;
-  if(el.dataset.k){ const k=el.dataset.k, s=el.dataset.s;
-    if(s) c[k][s] = el.value===''?0:+el.value;
-    else if(el.type==='checkbox') c[k]=el.checked;
-    else if(el.type==='number') c[k]= el.value===''?0:+el.value;
-    else c[k]=el.value;
-    if(k==='name') renderCands();
-    refresh();
-  } else if(el.dataset.sub!==undefined){ const b=c.subs[+el.dataset.sub], sf=el.dataset.sf; b[sf] = sf==='name'?el.value:(el.value===''?0:+el.value); refresh(); }
-  else if(el.dataset.net!==undefined){ const k=state.net.clusters[+el.dataset.net], nf2=el.dataset.nf; k[nf2] = nf2==='name'?el.value:(el.value===''?0:+el.value); refresh(); }
-  else if(el.dataset.fa){ c.fA = c.fA||{}; c.fA[el.dataset.fa]=el.checked; refresh(); }
-});
-document.addEventListener('change', e=>{ const el=e.target; if(el.tagName==='SELECT' && el.dataset.k){ cur()[el.dataset.k]=el.value; refresh(); } if(el.id&&el.id.startsWith('bf-')) renderDB(); });
-document.addEventListener('click', e=>{
-  const b=e.target.closest('button'); if(!b) return; const c=cur();
-  if(b.dataset.cand){ state.cur=b.dataset.cand; full(); }
-  else if(b.id==='dup'){ const n=structuredClone(c); n.id='c'+Date.now(); n.name=c.name+' — копия'; n.belief=''; state.cands.push(n); state.cur=n.id; full(); }
-  else if(b.id==='newc'){ const n=structuredClone(HOTDOG); n.id='c'+Date.now(); n.name='Новый кандидат'; state.cands.push(n); state.cur=n.id; full(); }
-  else if(b.id==='delc'){ state.cands=state.cands.filter(x=>x.id!==c.id); state.cur=state.cands[0].id; full(); }
-  else if(b.id==='reset'){ state=fresh(); full(); }
-  else if(b.id==='addsub'){ c.subs.push({name:'Позиция',share:0,price:0,margin:0,ratio:1}); renderInputs(); refresh(); }
-  else if(b.dataset.delsub!==undefined){ c.subs.splice(+b.dataset.delsub,1); renderInputs(); refresh(); }
-  else if(b.dataset.belief){ const [id,s]=b.dataset.belief.split(':'); const x=state.cands.find(q=>q.id===id); if(x){ x.belief = x.belief===s?'':s; refresh(); } }
-});
-
-function fillFilters(){
-  document.getElementById('bf-type').insertAdjacentHTML('beforeend', TYPES.map(t=>`<option value="${t[0]}">${esc(t[1])}</option>`).join(''));
-  const used=[...new Set(DB.map(d=>d.cat))];
-  document.getElementById('bf-cat').insertAdjacentHTML('beforeend', used.map(k=>`<option value="${esc(k)}">${esc(cName(k))}</option>`).join(''));
-}
-
-/* ---------- git storage ---------- */
+/* ---------- storage: git + local ---------- */
 const TR={'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'ts','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'};
 const slug = t => String(t||'').toLowerCase().split('').map(ch=>TR[ch]??ch).join('').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60) || 'calc';
 const b64e = t => btoa(unescape(encodeURIComponent(t)));
 const b64d = t => decodeURIComponent(escape(atob(String(t).replace(/\s/g,''))));
-const GHK = 'launch-calc-gh';
+const GHK = 'launch-calc-gh', LOCK = 'launch-calc-local-v2';
 const onPages = /\.github\.io$/.test(location.hostname);
-function ghDefaults(){
-  if(onPages) return {owner:location.hostname.split('.')[0], repo:location.pathname.split('/').filter(Boolean)[0]||'', branch:'main'};
-  return {owner:'PersonalRenaRozhkova', repo:'prod_mark', branch:'main'};
+let gh = onPages ? {owner:location.hostname.split('.')[0], repo:location.pathname.split('/').filter(Boolean)[0]||'', branch:'main', token:''} : {owner:'PersonalRenaRozhkova', repo:'prod_mark', branch:'main', token:''};
+try{ const s=JSON.parse(localStorage.getItem(GHK)||'null'); if(s) gh={...gh,...s}; }catch(e){}
+const saveGh = () => { try{ localStorage.setItem(GHK, JSON.stringify(gh)); }catch(e){} };
+const api = (path, opt={}) => { const h={'Accept':'application/vnd.github+json'}; if(gh.token) h.Authorization='Bearer '+gh.token; if(opt.body) h['Content-Type']='application/json';
+  return fetch(`https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}${path}`, {...opt, headers:h, cache:'no-store'}); };
+const encPath = p => p.split('/').map(encodeURIComponent).join('/');
+const localGet = () => { try{ return JSON.parse(localStorage.getItem(LOCK)||'[]'); }catch(e){ return []; } };
+const localSet = a => { try{ localStorage.setItem(LOCK, JSON.stringify(a)); return true; }catch(e){ return false; } };
+const fileObj = c => ({schema:2, savedAt:new Date().toISOString(), candidate:c});
+
+async function loadList(){
+  $('list-st').textContent = 'Загружаю…';
+  const out = [];
+  let note = '';
+  if(onPages){
+    try{
+      const r = await api(`/contents/calcs?ref=${encodeURIComponent(gh.branch)}`);
+      if(r.ok){
+        const files = (await r.json()).filter(x=>x.type==='file' && x.name.endsWith('.json'));
+        const got = await Promise.all(files.map(async x=>{
+          try{
+            if(gh.token){ const q=await api(`/contents/${encPath(x.path)}?ref=${encodeURIComponent(gh.branch)}`); const j=await q.json(); return {sha:j.sha, o:JSON.parse(b64d(j.content))}; }
+            const q = await fetch(x.path+'?t='+Date.now(), {cache:'no-store'}); return {sha:x.sha, o:await q.json()};
+          }catch(e){ return null; }
+        }));
+        files.forEach((x,i)=>{ const g=got[i]; if(g && g.o && g.o.candidate) out.push({source:'git', file:x.path, sha:g.sha, slug:x.name.replace(/\.json$/,''), candidate:g.o.candidate, savedAt:g.o.savedAt}); });
+      } else if(r.status!==404) note = `GitHub ответил ${r.status}. `;
+    }catch(e){ note = 'GitHub недоступен. '; }
+  } else note = 'Эта копия открыта не с GitHub Pages: показаны только расчёты, сохранённые в этом браузере. ';
+  for(const l of localGet()) out.push({source:'local', id:l.id, slug:'l-'+l.id, candidate:l.candidate, savedAt:l.savedAt});
+  out.sort((a,b)=>String(b.savedAt||'').localeCompare(String(a.savedAt||'')));
+  items = out; listLoaded = true;
+  $('list-st').textContent = note + `Расчётов: ${items.length}.`;
 }
-let gh = ghDefaults();
-try{ const s=JSON.parse(localStorage.getItem(GHK)||'null'); if(s) gh={...gh, ...s}; }catch(e){}
-const $ = id => document.getElementById(id);
-const setStatus = (t,cls='') => { $('gh-status').innerHTML = cls ? `<span class="${cls}">${t}</span>` : t; };
-function saveGh(){ try{ localStorage.setItem(GHK, JSON.stringify(gh)); }catch(e){} }
-const api = (path, opt={}) => {
-  const h = {'Accept':'application/vnd.github+json'};
-  if(gh.token) h.Authorization = 'Bearer '+gh.token;
-  if(opt.body) h['Content-Type']='application/json';
-  return fetch(`https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}${path}`, {...opt, headers:h});
-};
-function exportObj(c){ const {sha, file, ...cand} = c; return {schema:1, savedAt:new Date().toISOString(), candidate:cand, net:state.net}; }
-window.__calcExport = id => exportObj(state.cands.find(c=>c.id===id));
-function importObj(o, meta={}){
-  if(!o || !o.candidate) throw new Error('В файле нет расчёта');
-  const c = {...structuredClone(HOTDOG), ...o.candidate};
-  if(meta.file) c.file = meta.file;
-  c.sha = meta.sha || null;
-  if(meta.readonlyVersion) { c.id = 'v'+Date.now(); c.name = c.name + ' — версия ' + meta.readonlyVersion; c.sha = null; c.file = null; }
-  const i = state.cands.findIndex(x=>x.id===c.id);
-  if(i>=0) state.cands[i]=c; else state.cands.push(c);
-  state.cur = c.id;
-  if(o.net && Array.isArray(o.net.clusters)) state.net = structuredClone(o.net);
-  full();
-}
-async function ghList(quiet){
-  if(!gh.owner || !gh.repo){ setStatus('Укажите репозиторий в настройках.','bad'); return; }
-  if(!quiet) setStatus('Загружаю список…');
-  try{
-    const r = await api(`/contents/calcs?ref=${encodeURIComponent(gh.branch)}`);
-    if(r.status===404){ $('gh-files').innerHTML=''; setStatus('В репозитории пока нет папки calcs — сохраните первый расчёт.'); return; }
+async function saveDraft(msg, mode){
+  const c = structuredClone(state.draft); c.name = String(c.name||'').trim();
+  if(!c.name) throw new Error('Укажите название расчёта.');
+  const ed = state.editing;
+  const toGit = onPages && mode!=='local' && (mode==='git' || !ed || ed.source==='git');
+  const fromLocal = toGit && ed?.source==='local' ? ed.id : null;
+  if(toGit){
+    if(!gh.token) throw new Error('NO_TOKEN');
+    let path = fromLocal ? null : ed?.file, sha = fromLocal ? null : ed?.sha;
+    if(!path){ const base='calcs/'+slug(c.name); path=base+'.json'; let n=2;
+      for(;;){ const q=await api(`/contents/${encPath(path)}?ref=${encodeURIComponent(gh.branch)}`); if(q.status===404) break; if(!q.ok) throw new Error('GitHub ответил '+q.status); path=`${base}-${n++}.json`; } }
+    const body = {message: msg || `${ed && !fromLocal?'Изменён':'Новый'} расчёт «${c.name}»`, content:b64e(JSON.stringify(fileObj(c),null,2)+'\n'), branch:gh.branch};
+    if(sha) body.sha = sha;
+    const r = await api(`/contents/${encPath(path)}`, {method:'PUT', body:JSON.stringify(body)});
+    if(r.status===409 || r.status===422) throw new Error('Файл в репозитории изменился после того, как вы его открыли. Откройте расчёт заново из списка и повторите правку.');
+    if(r.status===401 || r.status===403) throw new Error('GitHub отклонил токен. Проверьте право Contents: Read and write для этого репозитория.');
     if(!r.ok) throw new Error('GitHub ответил '+r.status);
-    const items = (await r.json()).filter(x=>x.type==='file' && x.name.endsWith('.json'));
-    $('gh-files').innerHTML = items.length ? `<table class="stack"><thead><tr><th>Файл</th><th></th></tr></thead><tbody>${items.map(x=>`<tr><td><code>${esc(x.path)}</code></td><td><button type="button" data-open="${esc(x.path)}">Открыть</button> <button type="button" data-hist="${esc(x.path)}">История</button></td></tr>`).join('')}</tbody></table>` : '<p class="mut">Расчётов пока нет.</p>';
-    if(!quiet) setStatus(`Расчётов в репозитории: ${items.length}.`);
-  }catch(e){ setStatus(netErr(e),'bad'); }
+    const j = await r.json();
+    state.editing = {source:'git', file:path, sha:j.content.sha, slug:path.split('/').pop().replace(/\.json$/,'')};
+    if(fromLocal) localSet(localGet().filter(x=>x.id!==fromLocal));
+  } else {
+    const a = localGet(), id = ed?.source==='local' ? ed.id : 'x'+Date.now().toString(36);
+    const i = a.findIndex(x=>x.id===id), rec = {id, candidate:c, savedAt:new Date().toISOString()};
+    if(i>=0) a[i]=rec; else a.push(rec);
+    if(!localSet(a)) throw new Error('Браузер не дал сохранить данные.');
+    state.editing = {source:'local', id, slug:'l-'+id};
+  }
+  state.dirty = false; listLoaded = false;
 }
-function netErr(e){ return onPages ? 'Не удалось связаться с GitHub: '+esc(e.message) : 'Отсюда GitHub недоступен. Сохранение и история работают в версии на GitHub Pages; здесь можно скачать JSON.'; }
-async function ghGet(path, ref){
-  const r = await api(`/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(ref||gh.branch)}`);
-  if(r.status===404) return null;
-  if(!r.ok) throw new Error('GitHub ответил '+r.status);
-  const j = await r.json(); return {sha:j.sha, obj:JSON.parse(b64d(j.content))};
+async function delItem(it){
+  if(it.source==='git'){
+    if(!gh.token) throw new Error('Чтобы удалить расчёт из репозитория, добавьте токен во вкладке «Доступ к Git».');
+    const r = await api(`/contents/${encPath(it.file)}`, {method:'DELETE', body:JSON.stringify({message:`Удалён расчёт «${it.candidate.name}»`, sha:it.sha, branch:gh.branch})});
+    if(!r.ok) throw new Error(r.status===409||r.status===422 ? 'Файл изменился — обновите список и попробуйте снова.' : 'GitHub ответил '+r.status);
+  } else localSet(localGet().filter(x=>x.id!==it.id));
+  if(state.editing && state.editing.slug===it.slug) state.editing = null;
+  listLoaded = false;
 }
-async function ghOpen(path, ref, label){
-  setStatus('Открываю…');
+
+/* ---------- modal ---------- */
+function modal(html){ $('mbox').innerHTML = html; $('modal').classList.add('on'); const f=$('mbox').querySelector('input,button.pri,button'); f?.focus(); }
+function closeModal(){ $('modal').classList.remove('on'); }
+function saveModal(after){
+  const c = state.draft, ed = state.editing, git = onPages && (!ed || ed.source==='git');
+  modal(`<h2 id="m-title">Сохранить расчёт</h2>
+    <p>${git ? (ed ? `Изменения запишутся в <code>${esc(ed.file)}</code> отдельным коммитом.` : 'Расчёт сохранится в репозиторий отдельным файлом.') : (onPages ? 'Этот расчёт хранится только в этом браузере.' : 'Отсюда GitHub недоступен: расчёт сохранится только в этом браузере.')}</p>
+    <label class="small mut" for="m-name">Название</label><input id="m-name" value="${esc(c.name)}">
+    ${git?`<label class="small mut" for="m-msg" style="display:block;margin-top:10px">Что поменяли</label><input id="m-msg" placeholder="${ed?'напр. обновили себестоимость от поставщика':'напр. первая оценка хот-дога'}">`:''}
+    <p class="small bad" id="m-err" role="alert"></p>
+    <div class="btns"><button type="button" data-m="cancel">Отмена</button>${git&&!gh.token?'<button type="button" data-m="local">Только в браузере</button>':''}${onPages&&ed?.source==='local'?'<button type="button" data-m="git">Перенести в Git</button>':''}<button type="button" class="pri" data-m="save">Сохранить</button></div>`);
+  $('mbox').onclick = async e => {
+    const b = e.target.closest('button'); if(!b) return;
+    if(b.dataset.m==='cancel'){ closeModal(); return; }
+    if(b.dataset.m==='tok'){ closeModal(); go('access',true); return; }
+    state.draft.name = $('m-name').value;
+    b.disabled = true; $('m-err').textContent = 'Сохраняю…';
+    try{ await saveDraft($('m-msg')?.value?.trim(), b.dataset.m==='local'?'local':b.dataset.m==='git'?'git':undefined); closeModal(); renderCalc(); toast('Сохранено'); after && after(); }
+    catch(err){ b.disabled=false; $('m-err').innerHTML = err.message==='NO_TOKEN' ? 'Чтобы сохранять в репозиторий, нужен токен GitHub. <button type="button" class="sm" data-m="tok">Добавить токен</button> — или сохраните только в браузере.' : esc(err.message); }
+  };
+}
+function leaveModal(target){
+  modal(`<h2 id="m-title">Сохранить расчёт?</h2><p>В калькуляторе есть несохранённые данные. Если уйти без сохранения, они пропадут.</p>
+    <div class="btns"><button type="button" data-m="stay">Остаться</button><button type="button" data-m="drop">Не сохранять</button><button type="button" class="pri" data-m="save">Сохранить</button></div>`);
+  $('mbox').onclick = e => {
+    const b = e.target.closest('button'); if(!b) return;
+    if(b.dataset.m==='stay'){ closeModal(); return; }
+    if(b.dataset.m==='drop'){ closeModal(); resetDraft(); go(target,true); return; }
+    if(b.dataset.m==='save'){ saveModal(()=>go(target,true)); }
+  };
+}
+let toastT; function toast(t){ $('list-st').textContent=t; const el=document.createElement('div'); el.textContent=t; el.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--acc);color:#fff;padding:10px 18px;border-radius:999px;z-index:60;font-weight:500'; document.body.appendChild(el); clearTimeout(toastT); toastT=setTimeout(()=>el.remove(),2200); }
+function resetDraft(){ state.draft = blank(); state.editing = null; state.dirty = false; state.scen='B'; renderCalc(); }
+
+/* ---------- list & detail ---------- */
+function rowMetrics(c,s){ const {r,miss} = resolve(c); if(miss.length) return null; const S = summary(r,s); return {S, Rs:S.R[s], r}; }
+function shareLink(it){ return location.href.split('#')[0] + '#r-' + it.slug; }
+async function renderList(){
+  $('list-seg').innerHTML = segHTML('list', state.listScen);
+  if(!listLoaded){ $('list').innerHTML = '<p class="mut">Загружаю…</p>'; await loadList(); }
+  const q = ($('list-q').value||'').toLowerCase(), s = state.listScen;
+  const rows = items.filter(it=>String(it.candidate.name||'').toLowerCase().includes(q));
+  if(!rows.length){ $('list').innerHTML = `<p class="mut">${items.length?'Ничего не найдено.':'Сохранённых расчётов пока нет. Сделайте расчёт в калькуляторе и нажмите «Сохранить».'}</p>`; return; }
+  $('list').innerHTML = `<table class="stack"><thead><tr><th>Расчёт</th><th>Итог системы</th><th>Пиццерии</th><th>Окупаемость</th><th>Прирост маржи / шт</th><th>Порог / ожидаем</th><th>Прошли аналоги</th><th>Верят в</th><th></th></tr></thead><tbody>
+    ${rows.map((it,i)=>{ const c=it.candidate, m=rowMetrics(c,s); const idx=items.indexOf(it);
+      const meta = `<b>${esc(c.name)}</b><br><span class="tag">${esc(TSHORT[c.type]||c.type)}</span> <span class="tag">${esc(cName(c.category))}</span> <span class="src ${it.source}">${it.source==='git'?'Git':'только в браузере'}</span>`;
+      if(!m) return `<tr><td>${meta}</td><td colspan="7" class="mut">Расчёт заполнен не полностью</td><td><div class="acts"><button type="button" class="sm" data-edit="${idx}">Изменить</button><button type="button" class="sm lnk" data-del="${idx}">Удалить</button></div></td></tr>`;
+      const {S,Rs} = m;
+      return `<tr><td>${meta}</td><td class="${sgn(Rs.sys)}" style="white-space:nowrap"><b>${mln(Rs.sys)}</b></td><td class="${sgn(Rs.fr)}" style="white-space:nowrap">${mln(Rs.fr)}</td><td>${Rs.pay?Rs.pay+' мес':'> '+Rs.H+' мес'}</td><td class="${sgn(Rs.u.dm)}">${rub(Rs.u.dm)}</td>
+        <td>${S.be===null?'<span class="bad">нет порога</span>':nf(S.be,1)} / ${nf(S.rat,1)}</td><td>${S.an.length?`${S.pass} из ${S.an.length}`:'—'}</td><td>${c.belief?SCS[c.belief]:'—'}</td>
+        <td><div class="acts"><button type="button" class="sm pri" data-open="${idx}">Открыть</button><button type="button" class="sm" data-edit="${idx}">Изменить</button><button type="button" class="sm lnk" data-share="${idx}">Поделиться</button><button type="button" class="sm lnk" data-del="${idx}">Удалить</button></div></td></tr>`;}).join('')}
+  </tbody></table>`;
+}
+async function renderDetail(sl){
+  if(!listLoaded) { $('detail').innerHTML = '<p class="mut">Загружаю…</p>'; await loadList(); }
+  const idx = items.findIndex(x=>x.slug===sl), it = items[idx];
+  if(!it){ $('detail').innerHTML = `<div class="card"><h2>Расчёт не найден</h2><p class="mut">Возможно, он удалён или сохранён только в другом браузере.</p><button type="button" data-go="saved">К списку расчётов</button></div>`; return; }
+  const c = it.candidate, {used} = resolve(c);
+  $('detail').innerHTML = `<div class="vhead"><div><p class="small"><button type="button" class="sm" data-go="saved">← Все расчёты</button></p><h1 style="margin-top:10px">${esc(c.name)}</h1>
+      <p class="mut"><span class="tag">${esc(tName(c.type))}</span> <span class="tag">${esc(cName(c.category))}</span> <span class="src ${it.source}">${it.source==='git'?'Git':'только в браузере'}</span> · сохранён ${it.savedAt?esc(new Date(it.savedAt).toLocaleString('ru-RU')):'—'}${c.belief?` · эксперты верят в ${esc(SCN[c.belief].toLowerCase())} сценарий`:''}</p>
+      ${c.note?`<p>${esc(c.note)}</p>`:''}</div>
+      <div class="btns"><button type="button" data-edit="${idx}">Изменить</button><button type="button" data-share="${idx}">Поделиться</button>${it.source==='git'?`<button type="button" data-hist="${idx}">История изменений</button>`:''}</div></div>
+    <div id="hist"></div>
+    <div style="max-width:980px">${resultsHTML(c, state.detailScen, 'detail')}
+    <details class="card" style="margin-top:12px"><summary style="cursor:pointer;min-height:40px;font-weight:500">Исходные данные</summary>${inputsTable(c)}</details></div>`;
+}
+function inputsTable(c){
+  const v = (f) => { if(c.unk?.[f.k]) return '<span class="mut">базовое</span>'; const x=c[f.k]; if(f.kind==='scen') return SC.map(s=>esc(x?.[s]===''?'=Б':x?.[s])).join(' / '); if(f.kind==='sel') return esc((f.opts.find(o=>String(o[0])===String(x))||[,x])[1]); return esc(x===''?'—':x); };
+  return `<table><tbody>${FLAT.filter(f=>f.kind!=='subs' && !(f.when==='app'&&!c.app)).map(f=>`<tr><td>${esc(f.l)}</td><td>${v(f)}</td></tr>`).join('')}
+    <tr><td>Что заменяет</td><td>${c.unk?.subs?'<span class="mut">базовое</span>':(c.subs||[]).filter(s=>num(s.share)>0).map(s=>`${esc(s.name)} ${esc(s.share)}%`).join(', ')||'—'}</td></tr></tbody></table>`;
+}
+async function showHist(it){
+  $('hist').innerHTML = '<p class="mut">Загружаю историю…</p>';
   try{
-    const g = await ghGet(path, ref); if(!g) throw new Error('файл не найден');
-    importObj(g.obj, ref ? {readonlyVersion:label||ref.slice(0,7)} : {file:path, sha:g.sha});
-    setStatus(ref ? `Версия от ${esc(label||'')} открыта как отдельный кандидат — для просмотра и сравнения с текущей.` : `Открыт <code>${esc(path)}</code>. После правок нажмите «Сохранить».`, 'good');
-    location.hash='#calc';
-  }catch(e){ setStatus(netErr(e),'bad'); }
-}
-async function ghHist(path){
-  $('gh-hist').innerHTML = '<p class="mut">Загружаю историю…</p>';
-  try{
-    const r = await api(`/commits?path=${encodeURIComponent(path)}&sha=${encodeURIComponent(gh.branch)}&per_page=30`);
-    if(!r.ok) throw new Error('GitHub ответил '+r.status);
+    const r = await api(`/commits?path=${encodeURIComponent(it.file)}&sha=${encodeURIComponent(gh.branch)}&per_page=30`); if(!r.ok) throw new Error('GitHub ответил '+r.status);
     const cs = await r.json();
-    $('gh-hist').innerHTML = `<div class="hist"><h3>История <code>${esc(path)}</code></h3><div class="scroll"><table class="stack"><thead><tr><th>Когда</th><th>Кто</th><th>Что поменяли</th><th></th></tr></thead><tbody>${cs.map(x=>`<tr><td>${esc(new Date(x.commit.author.date).toLocaleString('ru-RU'))}</td><td>${esc(x.author?.login || x.commit.author.name)}</td><td style="text-align:left">${esc(x.commit.message)}</td><td><a href="${esc(x.html_url)}" target="_blank" rel="noopener">Изменения</a> · <button type="button" data-openv="${esc(path)}|${esc(x.sha)}|${esc(new Date(x.commit.author.date).toLocaleDateString('ru-RU'))}" style="padding:4px 10px;min-height:36px">Открыть</button></td></tr>`).join('')}</tbody></table></div></div>`;
-  }catch(e){ $('gh-hist').innerHTML=''; setStatus(netErr(e),'bad'); }
+    $('hist').innerHTML = `<div class="card" style="margin-bottom:14px"><h3>История изменений</h3><div class="scroll"><table class="stack"><thead><tr><th>Когда</th><th>Кто</th><th>Что поменяли</th><th></th></tr></thead><tbody>
+      ${cs.map(x=>`<tr><td>${esc(new Date(x.commit.author.date).toLocaleString('ru-RU'))}</td><td>${esc(x.author?.login||x.commit.author.name)}</td><td>${esc(x.commit.message)}</td><td><a href="${esc(x.html_url)}" target="_blank" rel="noopener">Что изменилось</a></td></tr>`).join('')}</tbody></table></div></div>`;
+  }catch(e){ $('hist').innerHTML = `<p class="bad">Не удалось загрузить историю: ${esc(e.message)}</p>`; }
 }
-async function ghSave(){
-  const c = cur();
-  if(!gh.token){ setStatus('Чтобы сохранять, добавьте личный токен GitHub в настройках выше.','bad'); return; }
-  const msg = ($('gh-msg').value||'').trim() || `Расчёт «${c.name}»: обновление`;
-  setStatus('Сохраняю…');
-  try{
-    let path = c.file;
-    if(!path){
-      const base = 'calcs/'+slug(c.name); path = base+'.json'; let n=2;
-      for(;;){ const ex = await ghGet(path); if(!ex || ex.obj?.candidate?.id===c.id){ if(ex) c.sha=ex.sha; break; } path = `${base}-${n++}.json`; }
-    }
-    c.file = path;
-    const body = {message: msg, content: b64e(JSON.stringify(exportObj(c), null, 2)+'\n'), branch: gh.branch};
-    if(c.sha) body.sha = c.sha;
-    const r = await api(`/contents/${path.split('/').map(encodeURIComponent).join('/')}`, {method:'PUT', body:JSON.stringify(body)});
-    if(r.status===409 || r.status===422){ setStatus('Файл в репозитории изменился после того, как вы его открыли. Откройте его заново и повторите правку.','bad'); return; }
-    if(r.status===401 || r.status===403){ setStatus('GitHub отклонил токен. Проверьте, что у него есть право Contents: Read and write для этого репозитория.','bad'); return; }
-    if(!r.ok) throw new Error('GitHub ответил '+r.status);
-    const j = await r.json(); c.sha = j.content.sha; save();
-    $('gh-msg').value='';
-    setStatus(`Сохранено в <code>${esc(path)}</code>. <a href="${esc(j.commit.html_url)}" target="_blank" rel="noopener">Коммит</a>`,'good');
-    ghList(true);
-  }catch(e){ setStatus(netErr(e),'bad'); }
+function shareModal(it){
+  const link = shareLink(it);
+  modal(`<h2 id="m-title">Поделиться расчётом</h2>${it.source==='local'?'<p class="bad">Этот расчёт сохранён только в вашем браузере — по ссылке его не увидят. Сохраните его в Git.</p>':`<p>По ссылке откроются результаты расчёта «${esc(it.candidate.name)}».</p>`}
+    <input id="m-link" value="${esc(link)}" readonly><p class="small mut" id="m-cp"></p>
+    <div class="btns"><button type="button" data-m="close">Закрыть</button><button type="button" class="pri" data-m="copy">Скопировать</button></div>`);
+  $('mbox').onclick = async e => { const b=e.target.closest('button'); if(!b) return; if(b.dataset.m==='close') closeModal();
+    if(b.dataset.m==='copy'){ try{ await navigator.clipboard.writeText(link); $('m-cp').textContent='Скопировано.'; }catch(err){ $('m-link').select(); $('m-cp').textContent='Скопируйте ссылку вручную.'; } } };
 }
-function initGh(){
-  for(const k of ['owner','repo','branch','token']){ const el=$('gh-'+k); el.value = gh[k]||''; el.addEventListener('change',()=>{ gh[k]=el.value.trim(); saveGh(); if(k!=='token') ghList(); }); }
-  $('repo-note').textContent = onPages ? '' : 'Эта копия открыта не с GitHub Pages: отсюда GitHub недоступен, работают только «Скачать JSON» и «Открыть JSON-файл».';
-  $('gh-save').addEventListener('click', ghSave);
-  $('gh-list').addEventListener('click', ghList);
-  $('js-down').addEventListener('click', ()=>{
-    const c=cur(), blob=new Blob([JSON.stringify(exportObj(c),null,2)],{type:'application/json'}), a=document.createElement('a');
-    a.href=URL.createObjectURL(blob); a.download=slug(c.name)+'.json'; document.body.appendChild(a); a.click(); a.remove();
-    setStatus('Если файл не скачался, эта страница запрещает загрузки — откройте её на GitHub Pages.');
-  });
-  $('js-up').addEventListener('change', async e=>{ const f=e.target.files[0]; if(!f) return; try{ importObj(JSON.parse(await f.text())); setStatus('Расчёт открыт из файла.','good'); }catch(err){ setStatus('Не удалось прочитать файл: '+esc(err.message),'bad'); } e.target.value=''; });
-  $('gh-files').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.open) ghOpen(b.dataset.open); if(b.dataset.hist) ghHist(b.dataset.hist); });
-  $('gh-hist').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b && b.dataset.openv){ const [p,sha,d]=b.dataset.openv.split('|'); ghOpen(p,sha,d); } });
-  if(onPages) ghList();
+function delModal(it){
+  modal(`<h2 id="m-title">Удалить расчёт?</h2><p>«${esc(it.candidate.name)}» ${it.source==='git'?'будет удалён из репозитория отдельным коммитом. Прошлые версии останутся в истории Git.':'будет удалён из этого браузера.'}</p><p class="small bad" id="m-err" role="alert"></p>
+    <div class="btns"><button type="button" data-m="cancel">Отмена</button><button type="button" class="pri" data-m="del">Удалить</button></div>`);
+  $('mbox').onclick = async e => { const b=e.target.closest('button'); if(!b) return; if(b.dataset.m==='cancel'){ closeModal(); return; }
+    b.disabled=true; try{ await delItem(it); closeModal(); toast('Удалено'); if(view.startsWith('r-')) go('saved',true); else renderList(); }catch(err){ b.disabled=false; $('m-err').textContent=err.message; } };
 }
+function editItem(it){
+  const doIt = () => { state.draft = {...blank(), ...structuredClone(it.candidate)}; state.editing = {source:it.source, file:it.file, sha:it.sha, id:it.id, slug:it.slug}; state.dirty=false; state.scen='B'; renderCalc(); go('calc',true); };
+  if(state.dirty){ modal(`<h2 id="m-title">В калькуляторе несохранённый расчёт</h2><p>Если открыть другой, текущие данные пропадут.</p><div class="btns"><button type="button" data-m="stay">Отмена</button><button type="button" class="pri" data-m="go">Открыть всё равно</button></div>`);
+    $('mbox').onclick = e => { const b=e.target.closest('button'); if(!b) return; closeModal(); if(b.dataset.m==='go') doIt(); }; }
+  else doIt();
+}
+
+/* ---------- base / defaults / access ---------- */
+function renderDB(){
+  const t=$('bf-type').value, k=$('bf-cat').value, m=$('bf-mkt').value;
+  const rows = DB.filter(d=>(!t||d.type===t)&&(!k||d.cat===k)&&(m===''||(!!d.mkt)===(m==='1')));
+  $('dbt').innerHTML = `<p class="small mut" style="margin-top:0">${rows.length} из ${DB.length} · медиана рейтинга на плато ${nf(median(rows.map(d=>+d.plat)),1)}</p><table class="stack"><thead><tr><th>Продукт</th><th>Категория</th><th>Тип</th><th>Реклама</th><th>Запуск</th><th>Цена</th><th>Маржа</th><th>2 нед</th><th>4 нед</th><th>Плато</th><th>Сосед</th><th>Δ соседа, п.п.</th><th>Статус</th></tr></thead><tbody>
+    ${rows.map(d=>`<tr><td>${esc(d.name)}</td><td>${esc(cName(d.cat))}</td><td>${esc(DBTN[d.type]||d.type)}</td><td>${d.mkt?'да':'нет'}</td><td>${esc(d.launch)}</td><td>${rub(+d.price)}</td><td>${rub(+d.margin)}</td><td>${nf(+d.w2,1)}</td><td>${nf(+d.w4,1)}</td><td><b>${nf(+d.plat,1)}</b></td><td>${esc(d.neighbor)}</td><td>${nf(+d.dn,1)}</td><td>${esc(d.status)}</td></tr>`).join('')}</tbody></table>`;
+}
+function renderDefaults(){
+  const lab = k => (FLAT.find(f=>f.k===k)||{}).l || k;
+  $('deft').innerHTML = `<table class="stack"><thead><tr><th>Параметр</th><th>Значение (П / Б / О)</th><th>Комментарий</th></tr></thead><tbody>
+    ${Object.entries(DEF).map(([k,d])=>`<tr><td>${esc(lab(k))}</td><td>${d.analog?'по базе запусков':d.neutral?'нейтральная замена':d.pct?SC.map(s=>nf(d.v[s]*100,0)+'%').join(' / ')+' от цены':typeof d.v==='object'?SC.map(s=>nf(d.v[s],2)).join(' / '):nf(d.v,2)}</td><td style="text-align:left">${esc(d.note)}</td></tr>`).join('')}</tbody></table>`;
+  $('nett').innerHTML = `<table><thead><tr><th>Кластер</th><th>Пиццерий</th><th>Заказов в месяц на пиццерию</th></tr></thead><tbody>${NET.clusters.map(k=>`<tr><td>${esc(k.name)}</td><td>${nf(+k.n)}</td><td>${nf(+k.orders)}</td></tr>`).join('')}</tbody></table>`;
+}
+function initAccess(){
+  for(const k of ['owner','repo','branch','token']){ const el=$('gh-'+k); el.value=gh[k]||''; el.addEventListener('change',()=>{ gh[k]=el.value.trim(); saveGh(); listLoaded=false; }); }
+  $('gh-env').innerHTML = onPages ? '<span class="good">Страница открыта с GitHub Pages — сохранение в Git доступно.</span>' : '<span class="bad">Эта копия открыта не с GitHub Pages, поэтому GitHub отсюда недоступен: расчёты сохраняются только в этом браузере.</span>';
+}
+
+/* ---------- routing ---------- */
+function show(h){
+  view = h;
+  const v = h.startsWith('r-') ? 'detail' : h;
+  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on', el.id==='v-'+v));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on', b.dataset.go===(v==='detail'?'saved':v)));
+  if(v==='saved') renderList();
+  if(v==='detail') renderDetail(h.slice(2));
+  scrollTo(0,0);
+}
+function go(h, force){
+  if(!force && view==='calc' && h!=='calc' && state.dirty){ leaveModal(h); return; }
+  if(location.hash.slice(1)!==h){ ignoreHash = true; location.hash = h; }
+  show(h);
+}
+addEventListener('hashchange', ()=>{
+  if(ignoreHash){ ignoreHash=false; return; }
+  const h = location.hash.slice(1) || 'calc';
+  if(view==='calc' && h!=='calc' && state.dirty){ ignoreHash=true; location.hash='calc'; leaveModal(h); return; }
+  show(h);
+});
+addEventListener('beforeunload', e=>{ if(state.dirty){ e.preventDefault(); e.returnValue=''; } });
+
+/* ---------- events ---------- */
+document.addEventListener('input', e=>{
+  const el = e.target; if(!el.closest('#v-calc')) return; const c = state.draft;
+  if(el.dataset.k && el.type!=='radio'){ const k=el.dataset.k, s=el.dataset.s;
+    if(s) c[k][s] = el.value; else if(el.type==='checkbox') c[k]=el.checked; else c[k]=el.value;
+    state.dirty = true;
+    if(['marketing','app','category','count'].includes(k) && el.type==='checkbox'){ renderInputs(); }
+    renderRes();
+  } else if(el.dataset.sub!==undefined){ c.subs[+el.dataset.sub][el.dataset.sf] = el.value; state.dirty=true; renderRes(); }
+});
+document.addEventListener('change', e=>{
+  const el = e.target;
+  if(el.closest('#v-calc')){ const c=state.draft;
+    if(el.type==='radio' && el.dataset.k){ c[el.dataset.k]=el.value; state.dirty=true; renderInputs(); renderRes(); }
+    else if(el.tagName==='SELECT' && el.dataset.k){ c[el.dataset.k]=el.value; state.dirty=true; renderRes(); }
+    else if(el.dataset.unk){ c.unk = c.unk||{}; c.unk[el.dataset.unk]=el.checked; state.dirty=true; renderInputs(); renderRes(); }
+    else if(el.dataset.fa){ c.fA=c.fA||{}; c.fA[el.dataset.fa]=el.checked; renderRes(); }
+  }
+  if(el.id && el.id.startsWith('bf-')) renderDB();
+});
+$('list-q').addEventListener('input', ()=>renderList());
+document.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b || b.closest('#mbox')) return;
+  if(b.dataset.go){ go(b.dataset.go); return; }
+  if(b.dataset.seg){ const s=b.dataset.s; if(b.dataset.seg==='calc'){ state.scen=s; renderRes(); } else if(b.dataset.seg==='list'){ state.listScen=s; renderList(); } else { state.detailScen=s; renderDetail(view.slice(2)); } return; }
+  if(b.id==='b-save'){ saveModal(()=>{ go('r-'+state.editing.slug,true); }); return; }
+  if(b.id==='b-new'){ if(state.dirty){ modal(`<h2 id="m-title">Очистить калькулятор?</h2><p>Несохранённые данные пропадут.</p><div class="btns"><button type="button" data-m="no">Отмена</button><button type="button" class="pri" data-m="yes">Очистить</button></div>`); $('mbox').onclick=ev=>{ const x=ev.target.closest('button'); if(!x) return; closeModal(); if(x.dataset.m==='yes') resetDraft(); }; } else resetDraft(); return; }
+  if(b.id==='fillall'){ const c=state.draft; c.unk=c.unk||{}; for(const f of FLAT){ if(f.noUnk||f.kind==='sel'||f.zero) continue; if(f.when==='app'&&!c.app) continue; const v=c[f.k]; const empty = f.kind==='scen' ? num(v?.B)===null : f.kind==='subs' ? !(c.subs||[]).some(x=>num(x.share)>0) : num(v)===null; if(empty) c.unk[f.k]=true; } state.dirty=true; renderInputs(); renderRes(); return; }
+  if(b.id==='addsub'){ state.draft.subs.push({name:'',share:'',price:'',margin:'',ratio:1}); renderInputs(); return; }
+  if(b.dataset.delsub!==undefined){ state.draft.subs.splice(+b.dataset.delsub,1); if(!state.draft.subs.length) state.draft.subs.push({name:'',share:'',price:'',margin:'',ratio:1}); state.dirty=true; renderInputs(); renderRes(); return; }
+  const it = (k) => items[+b.dataset[k]];
+  if(b.dataset.open!==undefined){ go('r-'+it('open').slug); return; }
+  if(b.dataset.edit!==undefined){ editItem(it('edit')); return; }
+  if(b.dataset.share!==undefined){ shareModal(it('share')); return; }
+  if(b.dataset.del!==undefined){ delModal(it('del')); return; }
+  if(b.dataset.hist!==undefined){ showHist(it('hist')); return; }
+});
+$('modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeModal(); });
+addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+/* ---------- start ---------- */
 function start(d){
-  if(d && d.state) state=d.state;
-  else { try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s && Array.isArray(s.cands) && s.cands.length) state=s; }catch(e){} }
-  if(!state) state=fresh();
-  fillFilters(); renderDB(); full(); initGh();
+  if(d && d.state && d.state.draft) state = {...state, ...d.state};
+  $('bf-cat').insertAdjacentHTML('beforeend', [...new Set(DB.map(x=>x.cat))].map(k=>`<option value="${esc(k)}">${esc(cName(k))}</option>`).join(''));
+  renderDB(); renderDefaults(); initAccess(); renderCalc();
+  const h = location.hash.slice(1) || 'calc'; show(h);
 }
 window.claude?.hot?.snapshot?.(()=>({state}));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});

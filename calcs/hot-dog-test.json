@@ -1,8 +1,7 @@
 {
-  "schema": 1,
+  "schema": 2,
   "savedAt": "2026-12-17T13:00:00.000Z",
   "candidate": {
-    "id": "hotdog",
     "name": "Хот-дог (тест)",
     "type": "new_category",
     "category": "hotdog",
@@ -89,25 +88,10 @@
       "type": true,
       "mkt": true,
       "cat": false
-    }
-  },
-  "net": {
-    "clusters": [
-      {
-        "name": "Малые",
-        "n": 150,
-        "orders": 2500
-      },
-      {
-        "name": "Средние",
-        "n": 350,
-        "orders": 5000
-      },
-      {
-        "name": "Крупные",
-        "n": 150,
-        "orders": 9000
-      }
-    ]
+    },
+    "count": 3,
+    "app": false,
+    "unk": {},
+    "appCost": ""
   }
 }

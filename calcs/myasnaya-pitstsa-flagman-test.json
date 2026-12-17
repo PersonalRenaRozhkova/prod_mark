@@ -1,10 +1,9 @@
 {
-  "schema": 1,
+  "schema": 2,
   "savedAt": "2026-12-17T13:00:00.000Z",
   "candidate": {
-    "id": "meat",
     "name": "Мясная пицца-флагман (тест)",
-    "type": "extension",
+    "type": "item",
     "category": "pizza",
     "marketing": false,
     "brand": 0,
@@ -82,25 +81,10 @@
       "type": false,
       "mkt": true,
       "cat": true
-    }
-  },
-  "net": {
-    "clusters": [
-      {
-        "name": "Малые",
-        "n": 150,
-        "orders": 2500
-      },
-      {
-        "name": "Средние",
-        "n": 350,
-        "orders": 5000
-      },
-      {
-        "name": "Крупные",
-        "n": 150,
-        "orders": 9000
-      }
-    ]
+    },
+    "count": 3,
+    "app": false,
+    "unk": {},
+    "appCost": ""
   }
 }
