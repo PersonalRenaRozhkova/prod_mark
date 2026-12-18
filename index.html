@@ -89,6 +89,8 @@ table{border-collapse:collapse;width:100%}td{font-variant-numeric:tabular-nums}t
 .subs td,.subs th{padding:4px;border:0}.subs input{padding:6px 8px;min-height:40px}.subs td:first-child{min-width:130px}
 .cpill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--card2);font-weight:500}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}
+.req{color:var(--acc);margin-left:3px;font-weight:700}.dflt{font-size:13px;color:var(--mut);margin-top:6px}
+.fld:first-of-type{border-top:0}
 .legend{background:var(--card2);border-radius:14px;padding:10px 14px;font-size:14px;color:#dcdce2;margin-bottom:14px}
 </style>
 <section class="view" id="v-calc">
@@ -98,7 +100,7 @@ table{border-collapse:collapse;width:100%}td{font-variant-numeric:tabular-nums}t
   </div>
   <div class="calc">
     <div>
-      <div class="legend">Значок <b style="color:var(--acc2)">i</b> у поля — пояснение и значения прошлых запусков. Три колонки там, где результат заранее неизвестен: <b>пессимистичный</b> — если пойдёт хуже ожиданий, <b>базовый</b> — самое вероятное, <b>оптимистичный</b> — если лучше. Пустые крайние колонки равны базовой.</div>
+      <div class="legend">Для оценки хватит полей со звёздочкой <span class="req">*</span>: название, тип, категория, цена и себестоимость. Остальное можно оставить пустым — подставятся базовые значения (они видны серым), а расчёт покажет, на что они повлияли. Значок <b style="color:var(--acc2)">i</b> — пояснение и значения прошлых запусков. Три колонки — пессимистичный, базовый и оптимистичный сценарии.</div>
       <div id="inputs"></div>
     </div>
     <div class="res" id="res"></div>
@@ -146,7 +148,7 @@ table{border-collapse:collapse;width:100%}td{font-variant-numeric:tabular-nums}t
   <h2 style="margin:6px 0 10px">Постоянные параметры</h2>
   <p class="mut" style="margin-top:0">Одинаковы для всех запусков, в калькуляторе не заполняются.</p>
   <div class="card scroll" id="constt"></div>
-  <h2 style="margin:26px 0 10px">Подставляются при «Не знаем»</h2>
+  <h2 style="margin:26px 0 10px">Подставляются в пустые поля</h2>
   <div class="card scroll" id="deft"></div>
   <h2 style="margin:26px 0 10px">Сеть пиццерий</h2>
   <div class="card scroll" id="nett"></div>
@@ -207,10 +209,11 @@ m_замещ = Σ доля_j × (маржа_j − роялти_j) ÷ штук н
     <h2>7. Порог и аналоги</h2>
     <p>Порог — рейтинг на плато, при котором прибыль пиццерий по сети за горизонт (по умолчанию 12 месяцев) равна нулю, при остальных параметрах выбранного сценария. Сценарий, выбранный при сохранении, сохраняется вместе с расчётом и показывается в списке предоценённых запусков; остальные сценарии можно посмотреть, не меняя расчёт. Если Δm ≤ 0, порога нет: каждая продажа в минус, объём не поможет. Порог сравнивается с плато похожих прошлых запусков; главная цифра — <b>сколько похожих запусков этот порог прошли</b>.</p>
 
-    <h2>8. Сценарии, подсказки и «Не знаем»</h2>
+    <h2>8. Обязательные поля, сценарии и базовые значения</h2>
+    <p>Обязательны только название, тип запуска, категория, цена и себестоимость ингредиентов. Всё остальное можно оставить пустым — подставятся базовые значения, а результат перечислит, какие именно. Второстепенные параметры собраны в раскрывающийся блок «Дополнительные параметры». Так можно получить первую оценку, когда данных ещё мало, и уточнять её по мере появления данных.</p>
     <p>Три значения — пессимистичный, базовый, оптимистичный — вводятся только там, где результат действительно неизвестен заранее: рейтинг, доли добавленных продаж и заказов ради новинки (через них — каннибализация) и списания. Себестоимость, упаковка и время на кухне известны по техкарте и вводятся одним числом.</p>
     <p>У каждого поля есть подсказка (значок «i»): что вводить и какие значения были у прошлых запусков за последний год, два года или за всё время. Из подсказки можно подставить медиану прошлых запусков (для полей со сценариями — 25-й процентиль, медиану и 75-й процентиль).</p>
-    <p>Если значение неизвестно, отметка «Не знаем» подставляет базовое из вкладки «Базовые значения». Для рейтинга базовое берётся из базы запусков: 25-й процентиль похожих запусков — пессимистичный, медиана — базовый, 75-й — оптимистичный. Если неизвестно, что заменяет новинка, замена считается нейтральной (та же маржа). Все подставленные значения перечисляются в результате, чтобы было видно, на чём держится вывод.</p>
+    <p>Базовые значения лежат во вкладке «Базовые значения». Для рейтинга базовое берётся из базы запусков: 25-й процентиль похожих запусков — пессимистичный, медиана — базовый, 75-й — оптимистичный. Если неизвестно, что заменяет новинка, замена считается нейтральной (та же маржа). Все подставленные значения перечисляются в результате, чтобы было видно, на чём держится вывод.</p>
 
     <h2>9. Проба и повтор</h2>
     <div class="formula">рейтинг ≈ 100 × доля попробовавших × доля вернувшихся × доля их заказов с продуктом</div>
@@ -290,37 +293,43 @@ const VATS = [[22,'22% — общая ставка'],[10,'10% — льготна
 const SC = ['P','B','O'], SCN = {P:'Пессимистичный',B:'Базовый',O:'Оптимистичный'}, SCS = {P:'Пессим.',B:'База',O:'Оптим.'};
 const scBadge = s => `<span class="sc sc-${s}">${SCN[s]}</span>`;
 
-const GROUPS = [
+const MAIN = [
  {t:'Цена и себестоимость', f:[
-  {k:'price',l:'Цена для гостя',u:'₽ с НДС',kind:'num',noUnk:true,db:'price',h:'Цена в меню, как её увидит гость. Для линейки — средняя по позициям.',ex:'189'},
-  {k:'vat',l:'НДС',kind:'sel',opts:VATS,h:'Ставка, по которой пиццерия платит НДС с этой продажи. Не уверены — оставьте 22% и уточните у финансов.'},
-  {k:'food',l:'Себестоимость ингредиентов на штуку',u:'₽ без НДС',kind:'num',db:'food',h:'Стоимость продуктов по техкарте на одну штуку. «Не знаем» — возьмём долю от цены.',ex:'48'},
-  {k:'pack',l:'Упаковка на штуку',u:'₽',kind:'num',db:'pack',h:'Коробка, пакет, салфетка — всё, что уходит вместе с продуктом.',ex:'6'},
-  {k:'labor',l:'Время на кухне на штуку',u:'секунд',kind:'num',db:'labor',h:'Сколько секунд работы сотрудника добавляет одна штука. Это и есть нагрузка на кухню; стоимость часа работы — постоянный параметр.',ex:'30'},
-  {k:'writeoff',l:'Списания',u:'% от себестоимости ингредиентов',kind:'scen',db:'writeoff',low:true,h:'Сколько продуктов портится или выбрасывается. Пессимистичный — больше списаний.',ex:'4'}]},
- {t:'Спрос', f:[
-  {k:'rating',l:'Рейтинг продукта на плато',u:'заказов с продуктом на 100 заказов',kind:'scen',db:'plat',d:1,h:'Через 2–3 месяца после запуска, когда пройдёт эффект новинки. Для линейки — на одну позицию.',ex:'2'},
-  {k:'upo',l:'Штук в одном заказе',u:'шт',kind:'num',db:'upo',d:2,h:'Сколько штук берут за раз, если берут. Хот-доги на семью — больше одного.',ex:'1.4'},
-  {k:'peak',l:'Всплеск в первый месяц',u:'во сколько раз выше плато',kind:'num',db:'peak',d:1,h:'Новинки стоят в меню сверху, поэтому в первый месяц продаются лучше.',ex:'1.8'},
-  {k:'decay',l:'Месяцев до плато',u:'мес',kind:'num',db:'decay',h:'За сколько месяцев продажи опустятся с пика до обычного уровня.',ex:'3'},
-  {k:'horizon',l:'Горизонт расчёта',u:'мес',kind:'num',noUnk:true,h:'За какой срок считаем окупаемость. По умолчанию год; для лимитированной позиции — срок продаж.',ex:'12'}]},
- {t:'Откуда возьмутся продажи', intro:'Каждая продажа новинки — одно из трёх: её добавили к заказу сверху (a), ради неё сделали заказ (f) или ею заменили другую позицию (c — каннибализация). Вы вводите a и f, остаток считается заменой.', f:[
+  {k:'price',l:'Цена для гостя',u:'₽ с НДС',kind:'num',req:true,db:'price',h:'Цена в меню, как её увидит гость. Для линейки — средняя по позициям.',ex:'189'},
+  {k:'food',l:'Себестоимость ингредиентов на штуку',u:'₽ без НДС',kind:'num',req:true,db:'food',h:'Стоимость продуктов по техкарте на одну штуку. Если техкарты ещё нет — прикиньте по похожему продукту из подсказки.',ex:'48'}]},
+ {t:'Спрос и каннибализация', intro:'Каждая продажа новинки — одно из трёх: её добавили к заказу сверху (a), ради неё сделали заказ (f) или ею заменили другую позицию (c — каннибализация). Можно оставить пустым — подставятся базовые значения, но лучше указать хотя бы, что заменяет новинка.', f:[
+  {k:'rating',l:'Рейтинг продукта на плато',u:'заказов с продуктом на 100 заказов',kind:'scen',db:'plat',d:1,h:'Через 2–3 месяца после запуска, когда пройдёт эффект новинки. Для линейки — на одну позицию. Пусто — возьмём по похожим запускам из базы.',ex:'2'},
   {k:'a',l:'a — добавили к заказу сверх обычного',u:'% продаж',kind:'scen',db:'a',h:'Гость взял бы то же самое, а новинку добавил сверху. Чистый плюс. Пессимистичный — меньше.',ex:'40'},
   {k:'f',l:'f — сделали заказ ради новинки',u:'% продаж',kind:'scen',db:'f',h:'Заказа иначе не было бы: новый клиент или лишний заказ. Без рекламы обычно мало.',ex:'5'},
   {k:'__c'},
-  {k:'subs',l:'Что заменяет новинка',kind:'subs',h:'Позиции, которые гости будут брать реже. Доля — от замен, в сумме 100%. «Штук за 1» — сколько штук новинки заменяют одну такую позицию: например, 2 хот-дога вместо маленькой пиццы. Так учитывается конкуренция с пиццей: если три хот-дога дают больше маржи, чем пицца, замена в плюс.'}]},
- {t:'Затраты на запуск и поставки', f:[
-  {k:'fixedPizzeria',l:'Запуск в одной пиццерии',u:'₽',kind:'num',db:'fixedPizzeria',h:'Обучение, материалы, первая закупка — на одну пиццерию.',ex:'15000'},
-  {k:'equipment',l:'Оборудование',u:'₽ на пиццерию',kind:'num',zero:true,noUnk:true,h:'Если нужно новое оборудование. Пусто — не нужно.'},
+  {k:'subs',l:'Что заменяет новинка',kind:'subs',h:'Позиции, которые гости будут брать реже. Доля — от замен, в сумме 100%. «Штук за 1» — сколько штук новинки заменяют одну такую позицию: например, 2 хот-дога вместо маленькой пиццы. Так учитывается конкуренция с пиццей: если три хот-дога дают больше маржи, чем пицца, замена в плюс. Пусто — замена считается нейтральной, и каннибализация не учитывается.'}]},
+ {t:'Затраты на запуск', f:[
   {k:'central',l:'Затраты управляющей компании',u:'₽ всего',kind:'num',db:'central',h:'R&D, техкарты, документы, поиск поставщика, дизайн. Для линейки — на всю линейку.',ex:'2000000'},
-  {k:'appCost',l:'Доработка приложения',u:'₽',kind:'num',when:'app',db:'appCost',h:'Новый раздел, особая карточка, конструктор — то, что нужно сделать в приложении.',ex:'500000'},
-  {k:'lot',l:'Минимальная партия',u:'штук на пиццерию',kind:'num',zero:true,noUnk:true,db:'lot',h:'Сколько штук минимум приходит в пиццерию за раз. Пусто — без ограничений.'},
-  {k:'shelf',l:'Срок хранения',u:'мес',kind:'num',db:'shelf',h:'Сколько хранится ингредиент; у заморозки дольше. Вместе с партией показывает, будут ли списания в маленьких пиццериях.',ex:'6'},
-  {k:'exitCost',l:'Цена выхода',u:'₽ на пиццерию',kind:'num',zero:true,noUnk:true,h:'Сколько потеряем на пиццерию, если снимем продукт: остатки, материалы. В итог не входит.'}]},
- {t:'Проба и повтор', closed:true, f:[
-  {k:'trialT',l:'Сколько клиентов попробуют',u:'% активных за год',kind:'num',zero:true,db:'trialT',h:'Нужно, чтобы перевести порог в «сколько попробовавших должны вернуться». Пусто — блок не считается.',ex:'10'},
-  {k:'repeatQ',l:'Как часто берут вернувшиеся',u:'% их заказов',kind:'num',zero:true,db:'repeatQ',h:'В какой доле заказов вернувшийся клиент берёт новинку.',ex:'25'}]},
+  {k:'appCost',l:'Доработка приложения',u:'₽',kind:'num',when:'app',db:'appCost',h:'Новый раздел, особая карточка, конструктор — то, что нужно сделать в приложении.',ex:'500000'}]},
 ];
+const ADV = [
+ {t:'Цена и себестоимость', f:[
+  {k:'vat',l:'НДС',kind:'sel',opts:VATS,h:'Ставка, по которой пиццерия платит НДС с этой продажи. Не уверены — оставьте 22% и уточните у финансов.'},
+  {k:'pack',l:'Упаковка на штуку',u:'₽',kind:'num',db:'pack',h:'Коробка, пакет, салфетка — всё, что уходит вместе с продуктом.'},
+  {k:'labor',l:'Время на кухне на штуку',u:'секунд',kind:'num',db:'labor',h:'Сколько секунд работы сотрудника добавляет одна штука. Это и есть нагрузка на кухню; стоимость часа работы — постоянный параметр.'},
+  {k:'writeoff',l:'Списания',u:'% от себестоимости ингредиентов',kind:'scen',db:'writeoff',low:true,h:'Сколько продуктов портится или выбрасывается. Пессимистичный — больше списаний.'}]},
+ {t:'Спрос', f:[
+  {k:'upo',l:'Штук в одном заказе',u:'шт',kind:'num',db:'upo',d:2,h:'Сколько штук берут за раз, если берут. Хот-доги на семью — больше одного.'},
+  {k:'peak',l:'Всплеск в первый месяц',u:'во сколько раз выше плато',kind:'num',db:'peak',d:1,h:'Новинки стоят в меню сверху, поэтому в первый месяц продаются лучше.'},
+  {k:'decay',l:'Месяцев до плато',u:'мес',kind:'num',db:'decay',h:'За сколько месяцев продажи опустятся с пика до обычного уровня.'},
+  {k:'horizon',l:'Горизонт расчёта',u:'мес',kind:'num',h:'За какой срок считаем окупаемость. По умолчанию год; для лимитированной позиции — срок продаж.'}]},
+ {t:'Запуск в пиццериях и поставки', f:[
+  {k:'fixedPizzeria',l:'Запуск в одной пиццерии',u:'₽',kind:'num',db:'fixedPizzeria',h:'Обучение, материалы, первая закупка — на одну пиццерию.'},
+  {k:'equipment',l:'Оборудование',u:'₽ на пиццерию',kind:'num',zero:true,h:'Если нужно новое оборудование. Пусто — не нужно.'},
+  {k:'lot',l:'Минимальная партия',u:'штук на пиццерию',kind:'num',zero:true,db:'lot',h:'Сколько штук минимум приходит в пиццерию за раз. Пусто — без ограничений.'},
+  {k:'shelf',l:'Срок хранения',u:'мес',kind:'num',db:'shelf',h:'Сколько хранится ингредиент; у заморозки дольше. Вместе с партией показывает, будут ли списания в маленьких пиццериях.'},
+  {k:'exitCost',l:'Цена выхода',u:'₽ на пиццерию',kind:'num',zero:true,h:'Сколько потеряем на пиццерию, если снимем продукт: остатки, материалы. В итог не входит.'}]},
+ {t:'Проба и повтор', f:[
+  {k:'trialT',l:'Сколько клиентов попробуют',u:'% активных за год',kind:'num',db:'trialT',h:'Нужно, чтобы перевести порог в «сколько попробовавших должны вернуться».'},
+  {k:'repeatQ',l:'Как часто берут вернувшиеся',u:'% их заказов',kind:'num',db:'repeatQ',h:'В какой доле заказов вернувшийся клиент берёт новинку.'}]},
+];
+const GROUPS = [...MAIN, ...ADV];
+for(const g of ADV) for(const f of g.f) f.adv = true;
 const FLAT = GROUPS.flatMap(g=>g.f).filter(f=>f.kind);
 const FIELD = Object.fromEntries(FLAT.map(f=>[f.k,f]));
 
@@ -328,7 +337,7 @@ function blank(){
   const c = {name:'', type:'item', category:'pizza', categoryNew:'', count:3, marketing:false, app:false, brand:0, note:'', scen:'B', unk:{}, fA:{type:true,mkt:true,cat:false},
     subs:[{name:'',share:'',price:'',margin:'',ratio:1}]};
   for(const f of FLAT){ if(f.kind==='scen') c[f.k]={P:'',B:'',O:''}; else if(f.kind==='num') c[f.k]=''; }
-  c.vat = 22; c.horizon = 12;
+  c.vat = 22;
   return c;
 }
 
@@ -337,7 +346,7 @@ function analogs(c){
   const fa = c.fA || {}, t = DBTYPE(c.type), ck = catKey(c);
   return DB.filter(d => (!fa.type || d.type===t) && (!fa.mkt || !!d.mkt===!!c.marketing) && (!fa.cat || d.cat===ck));
 }
-function defScen(k,c,pEx){
+function defScen(k,c){
   const d = DEF[k] || {};
   if(d.analog){
     let p = analogs(c).map(x=>+x.plat); if(p.length<2) p = DB.filter(x=>x.type===DBTYPE(c.type)).map(x=>+x.plat);
@@ -347,35 +356,36 @@ function defScen(k,c,pEx){
   return d.v && typeof d.v==='object' ? {...d.v} : {P:+d.v||0,B:+d.v||0,O:+d.v||0};
 }
 const flat1 = v => (v && typeof v==='object' && 'B' in v) ? v.B : v;
+function defOf(f,c){
+  if(f.zero) return 0;
+  if(f.kind==='scen') return defScen(f.k,c);
+  return +flat1(DEF[f.k]?.v) || 0;
+}
 function resolve(c){
-  const r = {...c}, miss = [], used = [];
+  const r = {...c}, miss = [], used = [], usedAdv = [];
   r.vat = num(c.vat) ?? 22;
   for(const k of ['royalty','mfee','laborRate','basketRev','basketM','orderCost']) r[k] = KV(k);
-  const pEx = (num(flat1(c.price))||0)/(1+r.vat/100);
   if(!String(c.name||'').trim()) miss.push('Название');
   if(c.category==='__new' && !String(c.categoryNew||'').trim()) miss.push('Название новой категории');
   for(const f of FLAT){
     if(f.kind==='subs' || f.kind==='sel') continue;
     if(f.when==='app' && !c.app){ r[f.k] = 0; continue; }
-    const unk = !f.noUnk && c.unk?.[f.k];
+    const forced = c.unk?.[f.k];
     if(f.kind==='scen'){
-      if(unk){ r[f.k] = defScen(f.k,c,pEx); used.push(f.l); continue; }
       const v = c[f.k], o = (v && typeof v==='object') ? v : {P:v,B:v,O:v};
-      const B = num(o.B); if(B===null){ miss.push(f.l); r[f.k]={P:0,B:0,O:0}; } else r[f.k] = {P:num(o.P)??B, B, O:num(o.O)??B};
+      const B = forced ? null : num(o.B);
+      if(B===null){ if(f.req){ miss.push(f.l); r[f.k]={P:0,B:0,O:0}; } else { r[f.k] = defOf(f,c); (f.adv?usedAdv:used).push(f.l); } }
+      else r[f.k] = {P:num(o.P)??B, B, O:num(o.O)??B};
     } else {
-      if(unk){ const d=DEF[f.k]||{}; r[f.k] = d.pct ? d.v*pEx : (+flat1(d.v)||0); used.push(f.l); continue; }
-      const v = num(flat1(c[f.k])); if(v===null){ if(!f.zero) miss.push(f.l); r[f.k]=0; } else r[f.k]=v;
+      const v = forced ? null : num(flat1(c[f.k]));
+      if(v===null){ if(f.req){ miss.push(f.l); r[f.k]=0; } else { r[f.k] = defOf(f,c); if(!f.zero) (f.adv?usedAdv:used).push(f.l); } }
+      else r[f.k]=v;
     }
   }
   r.count = c.type==='line' ? Math.max(1, num(c.count)||1) : 1;
-  if(c.unk?.subs){ r.subsNeutral = true; r.subs = []; used.push('Что заменяет новинка'); }
-  else {
-    r.subsNeutral = false;
-    r.subs = (c.subs||[]).filter(s=>num(s.share)>0).map(s=>({name:s.name, share:+s.share, price:num(s.price)||0, margin:num(s.margin)||0, ratio:num(s.ratio)||1}));
-    const cB = 100 - (r.a?.B||0) - (r.f?.B||0);
-    if(cB>0.5 && !r.subs.length) miss.push('Что заменяет новинка');
-  }
-  return {r, miss, used};
+  r.subs = c.unk?.subs ? [] : (c.subs||[]).filter(s=>num(s.share)>0).map(s=>({name:s.name, share:+s.share, price:num(s.price)||0, margin:num(s.margin)||0, ratio:num(s.ratio)||1}));
+  r.subsNeutral = !r.subs.length;
+  return {r, miss, used, usedAdv};
 }
 const V = (r,k,s) => { const v=r[k]; return (v && typeof v==='object' && 'B' in v) ? +v[s] : +v; };
 function unit(r,s,o={}){
@@ -421,15 +431,17 @@ function summary(r,s){
 /* ---------- results ---------- */
 const segHTML = (name,cur,saved) => SC.map(s=>`<button type="button" data-seg="${name}" data-s="${s}" class="${s===cur?'on':''}">${SCS[s]}${saved===s?' ✓':''}</button>`).join('');
 function resultsHTML(c, s, segName){
-  const {r, miss, used} = resolve(c);
-  if(miss.length) return `<div class="card"><h2>Чтобы увидеть расчёт, заполните</h2><ul>${miss.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>${segName==='calc'?'<p class="mut small">Или отметьте «Не знаем» у отдельных полей — подставится базовое значение.</p><button type="button" id="fillall">Взять базовые для всех незаполненных</button>':''}</div>`;
+  const {r, miss, used, usedAdv} = resolve(c);
+  if(miss.length) return `<div class="card"><h2>Чтобы увидеть расчёт, заполните</h2><ul>${miss.map(m=>`<li>${esc(m)}</li>`).join('')}</ul><p class="mut small">Остальные поля можно не заполнять — для них подставятся базовые значения.</p></div>`;
   const S = summary(r,s), Rs = S.R[s], u = Rs.u, rat = S.rat;
   const plats = S.an.map(d=>+d.plat), xmax = Math.max(V(r,'rating','O'), ...(plats.length?plats:[0]), S.be??0, 1)*1.15, pos = x => Math.min(100,x/xmax*100);
   const head = S.be===null
     ? `<span class="bad">Порога нет.</span> В этом сценарии каждая продажа в среднем уменьшает маржу пиццерии (${rub(u.dm)} на штуку). Объём не поможет — нужно менять цену, себестоимость или ожидания по замене.`
     : `Порог — <b>${nf(S.be,1)}</b> заказа на 100. ${S.an.length?`Его прошли <b>${S.pass} из ${S.an.length}</b> похожих запусков.`:'Похожих запусков в базе нет.'} Ожидаемый рейтинг <b>${nf(rat,1)}</b> — ${rat>=S.be?'<span class="good">выше порога</span>':'<span class="bad">ниже порога</span>'}.`;
   const warn = [];
-  if(used.length) warn.push('Взяты базовые значения: '+used.map(esc).join(', ')+'.');
+  if(r.subsNeutral && V(r,'a',s)+V(r,'f',s)<100) warn.push('Не указано, что заменяет новинка: замена считается нейтральной, и каннибализация не учтена. Это главный риск для итога.');
+  if(used.length) warn.push('Базовые значения вместо ваших: '+used.map(esc).join(', ')+'.'+(usedAdv.length?` Дополнительные параметры: базовые — ${usedAdv.length}.`:''));
+  else if(usedAdv.length) warn.push(`Дополнительные параметры: базовые — ${usedAdv.length}.`);
   if(S.an.length && S.above===S.an.length) warn.push('Ожидаемый рейтинг выше, чем у всех похожих запусков. Проверьте, не оптимистичен ли он.');
   if(S.an.length && S.an.length<3) warn.push(`Похожих запусков всего ${S.an.length} — сравнение ненадёжно. Ослабьте фильтр ниже.`);
   if(u.a+u.f>1) warn.push('a + f больше 100%: замена считается нулевой.');
@@ -501,38 +513,48 @@ let items = [], listLoaded = false, view = 'calc', ignoreHash = false;
 
 /* ---------- calculator inputs ---------- */
 const ib = k => `<button type="button" class="ib" data-tip="${k}" aria-label="Подсказка">i</button>`;
+function defText(f,c){
+  if(f.zero) return 'нет';
+  const d = defOf(f,c);
+  if(f.kind==='scen') return SC.map(s=>nfa(d[s],1)).join(' / ');
+  return nfa(d, f.d ?? 2);
+}
 function fieldHTML(c,f){
   const k=f.k;
   if(k==='__c') return `<div class="fld"><div class="lh"><span class="l">c — заменили другую позицию</span><span class="u">= 100% − a − f</span>${ib('__c')}</div><div class="trio">${SC.map(s=>`<div><span>${SCN[s]}</span><b id="c-${s}" class="cpill">—</b></div>`).join('')}</div></div>`;
   if(f.when==='app' && !c.app) return '';
-  const unk = !f.noUnk && !!c.unk?.[k];
-  const d = DEF[k], dTxt = d ? (d.analog ? 'по похожим запускам' : d.neutral ? 'замена нейтральна' : d.pct ? `${nf(d.v*100,0)}% от цены без НДС` : typeof d.v==='object' ? `${d.v.P} / ${d.v.B} / ${d.v.O}` : nfa(+d.v)) : '';
-  const unkBox = (!f.noUnk && f.kind!=='sel') ? `<label class="unk"><input type="checkbox" id="u-${k}" data-unk="${k}" ${unk?'checked':''}> Не знаем — взять базовое${dTxt?` (${esc(dTxt)})`:''}</label>` : '';
-  const head = `<div class="lh"><span class="l">${esc(f.l)}</span>${f.u?`<span class="u">${esc(f.u)}</span>`:''}${ib(k)}</div>`;
-  if(f.kind==='subs') return `<div class="fld">${head}${unk?'':`<div class="scroll"><table class="subs"><thead><tr><th>Позиция</th><th>Доля, %</th><th>Цена, ₽</th><th>Маржа, ₽</th><th>Штук за 1</th><th></th></tr></thead><tbody>
-      ${c.subs.map((b,i)=>`<tr><td><input id="sb-${i}-name" data-sub="${i}" data-sf="name" value="${esc(b.name)}" placeholder="Додстер" aria-label="Позиция"></td>${[['share','45','Доля'],['price','219','Цена'],['margin','110','Маржа'],['ratio','1','Штук новинки за одну позицию']].map(([sf,ph,al])=>`<td><input type="number" step="any" inputmode="decimal" id="sb-${i}-${sf}" data-sub="${i}" data-sf="${sf}" value="${esc(b[sf])}" placeholder="${ph}" aria-label="${al}"></td>`).join('')}<td><button type="button" class="sm" data-delsub="${i}" aria-label="Удалить строку">×</button></td></tr>`).join('')}
-      </tbody></table></div><button type="button" class="sm" id="addsub" style="margin-top:6px">+ позиция</button>`}${unkBox}</div>`;
+  const head = `<div class="lh"><span class="l">${esc(f.l)}${f.req?'<span class="req" title="Обязательное поле">*</span>':''}</span>${f.u?`<span class="u">${esc(f.u)}</span>`:''}${ib(k)}</div>`;
+  if(f.kind==='subs') return `<div class="fld">${head}<div class="scroll"><table class="subs"><thead><tr><th>Позиция</th><th>Доля, %</th><th>Цена, ₽</th><th>Маржа, ₽</th><th>Штук за 1</th><th></th></tr></thead><tbody>
+      ${c.subs.map((b,i)=>`<tr><td><input id="sb-${i}-name" data-sub="${i}" data-sf="name" value="${esc(b.name)}" placeholder="напр. Додстер" aria-label="Позиция"></td>${[['share','%','Доля'],['price','₽','Цена'],['margin','₽','Маржа'],['ratio','шт','Штук новинки за одну позицию']].map(([sf,ph,al])=>`<td><input type="number" step="any" inputmode="decimal" id="sb-${i}-${sf}" data-sub="${i}" data-sf="${sf}" value="${esc(b[sf])}" placeholder="${ph}" aria-label="${al}"></td>`).join('')}<td><button type="button" class="sm" data-delsub="${i}" aria-label="Удалить строку">×</button></td></tr>`).join('')}
+      </tbody></table></div><button type="button" class="sm" id="addsub" style="margin-top:6px">+ позиция</button><div class="dflt">Пусто — замена нейтральна, каннибализация не учитывается</div></div>`;
   if(f.kind==='sel') return `<div class="fld">${head}<select id="f-${k}" data-k="${k}">${f.opts.map(o=>`<option value="${o[0]}" ${String(c[k])===String(o[0])?'selected':''}>${esc(o[1])}</option>`).join('')}</select></div>`;
-  if(f.kind==='scen'){ const v=c[k]&&typeof c[k]==='object'?c[k]:{P:'',B:c[k]??'',O:''};
-    return `<div class="fld">${head}<div class="trio">${SC.map(s=>`<div><span>${SCN[s]}</span><input type="number" step="any" inputmode="decimal" id="f-${k}-${s}" data-k="${k}" data-s="${s}" value="${esc(v[s])}" placeholder="${s==='B'?(f.ex?'напр. '+f.ex:''):'= базовому'}" ${unk?'disabled':''} aria-label="${esc(f.l)}: ${SCN[s]}"></div>`).join('')}</div>${unkBox}</div>`; }
-  return `<div class="fld">${head}<input type="number" step="any" inputmode="decimal" id="f-${k}" data-k="${k}" value="${esc(flat1(c[k]))}" placeholder="${f.ex?'напр. '+esc(f.ex):'пусто — 0'}" ${unk?'disabled':''} aria-label="${esc(f.l)}">${unkBox}</div>`;
+  const dflt = f.req ? '' : `<div class="dflt">Пусто — ${f.zero?'нет':'базовое: '+esc(defText(f,c))}${k==='rating'?' (по похожим запускам)':''}</div>`;
+  if(f.kind==='scen'){ const v=c[k]&&typeof c[k]==='object'?c[k]:{P:'',B:c[k]??'',O:''}, d=defOf(f,c);
+    return `<div class="fld">${head}<div class="trio">${SC.map(s=>`<div><span>${SCN[s]}</span><input type="number" step="any" inputmode="decimal" id="f-${k}-${s}" data-k="${k}" data-s="${s}" value="${esc(v[s])}" placeholder="${s==='B'||num(v.B)===null?nfa(d[s],1):'= базовому'}" aria-label="${esc(f.l)}: ${SCN[s]}"></div>`).join('')}</div>${dflt}</div>`; }
+  return `<div class="fld">${head}<input type="number" step="any" inputmode="decimal" id="f-${k}" data-k="${k}" value="${esc(flat1(c[k]))}" placeholder="${f.req?(f.ex?'напр. '+esc(f.ex):''):f.zero?'нет':esc(defText(f,c))}" aria-label="${esc(f.l)}">${dflt}</div>`;
 }
+function advChanged(c){ return ADV.flatMap(g=>g.f).filter(f=>{ if(f.kind==='sel') return String(c[f.k])!=='22'; const v=c[f.k]; return f.kind==='scen' ? (v&&typeof v==='object' ? SC.some(s=>num(v[s])!==null) : num(v)!==null) : (f.k==='horizon' ? num(v)!==null && +v!==12 : num(flat1(v))!==null); }).length + (String(c.note||'').trim()?1:0); }
 function renderInputs(){
   const c = state.draft;
   const sel = (id,k,opts) => `<select id="${id}" data-k="${k}">${opts.map(o=>`<option value="${o[0]}" ${String(c[k])===String(o[0])?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
-  const what = `<details class="grp card" open><summary>Что запускаем</summary>
-    <div class="fld" style="border-top:0"><div class="lh"><label class="l" for="f-name">Название</label></div><input id="f-name" data-k="name" value="${esc(c.name)}" placeholder="напр. Хот-дог классический"></div>
-    <div class="fld"><div class="lh"><span class="l">Тип запуска</span>${ib('__type')}</div>
+  const R = '<span class="req" title="Обязательное поле">*</span>';
+  const what = `<div class="grp card"><h2 style="margin-bottom:6px">Что запускаем</h2>
+    <div class="fld" style="border-top:0"><div class="lh"><label class="l" for="f-name">Название${R}</label></div><input id="f-name" data-k="name" value="${esc(c.name)}" placeholder="напр. Хот-дог классический"></div>
+    <div class="fld"><div class="lh"><span class="l">Тип запуска${R}</span>${ib('__type')}</div>
       <div class="types">${TYPES.map(t=>`<label><input type="radio" name="ltype" data-k="type" value="${t[0]}" ${c.type===t[0]?'checked':''}><b>${esc(t[1])}</b><span>${esc(t[2])}</span></label>`).join('')}</div></div>
     ${c.type==='line'?`<div class="fld"><div class="lh"><label class="l" for="f-count">Сколько позиций в линейке</label>${ib('__count')}</div><input type="number" id="f-count" data-k="count" value="${esc(c.count)}"></div>`:''}
-    <div class="two"><div class="fld"><div class="lh"><label class="l" for="f-category">Категория</label>${ib('__cat')}</div>${sel('f-category','category',CATS)}
+    <div class="two"><div class="fld"><div class="lh"><label class="l" for="f-category">Категория${R}</label>${ib('__cat')}</div>${sel('f-category','category',CATS)}
         ${c.category==='__new'?`<input id="f-categoryNew" data-k="categoryNew" value="${esc(c.categoryNew)}" placeholder="Название категории, напр. Хот-доги" style="margin-top:8px" aria-label="Название новой категории">`:''}</div>
       <div class="fld"><div class="lh"><label class="l" for="f-brand">Конкуренция с пиццей</label>${ib('__brand')}</div>${sel('f-brand','brand',BRAND)}</div></div>
     <label class="chk"><input type="checkbox" id="f-marketing" data-k="marketing" ${c.marketing?'checked':''}><span>Будет рекламная поддержка</span>${ib('__mkt')}</label>
     <label class="chk"><input type="checkbox" id="f-app" data-k="app" ${c.app?'checked':''}><span>Нужна доработка приложения</span>${ib('__app')}</label>
-    <div class="fld"><div class="lh"><label class="l" for="f-note">Заметка</label></div><textarea id="f-note" data-k="note" rows="2" placeholder="Допущения, риски поставщика, вопросы">${esc(c.note)}</textarea></div>
-  </details>`;
-  $('inputs').innerHTML = what + GROUPS.map(g=>`<details class="grp card" ${g.closed?'':'open'}><summary>${esc(g.t)}</summary>${g.intro?`<p class="intro">${esc(g.intro)}</p>`:''}${g.f.map(f=>fieldHTML(c,f)).join('')}</details>`).join('');
+  </div>`;
+  const n = advChanged(c);
+  const adv = `<details class="grp card" id="adv" ${state.advOpen?'open':''}><summary><span>Дополнительные параметры <span class="small mut" style="font-weight:400;display:block" id="adv-n">Уже заполнены базовыми значениями${n?` · изменено: ${n}`:''}</span></span></summary>
+    ${ADV.map(g=>`<h3 style="margin:16px 0 0;color:var(--mut);font-size:14px;text-transform:none">${esc(g.t)}</h3>${g.f.map(f=>fieldHTML(c,f)).join('')}`).join('')}
+    <div class="fld"><div class="lh"><label class="l" for="f-note">Заметка</label></div><textarea id="f-note" data-k="note" rows="2" placeholder="Допущения, риски поставщика, вопросы">${esc(c.note)}</textarea></div></details>`;
+  $('inputs').innerHTML = what + MAIN.map(g=>`<div class="grp card"><h2 style="margin-bottom:6px">${esc(g.t)}</h2>${g.intro?`<p class="intro">${esc(g.intro)}</p>`:''}${g.f.map(f=>fieldHTML(c,f)).join('')}</div>`).join('') + adv;
+  $('adv').addEventListener('toggle', e=>{ state.advOpen = e.target.open; });
 }
 function renderCalc(){
   const c = state.draft, ed = state.editing;
@@ -768,9 +790,10 @@ async function renderDetail(sl){
     <details class="card" style="margin-top:12px"><summary style="cursor:pointer;min-height:40px;font-weight:500">Исходные данные</summary>${inputsTable(c)}</details></div>`;
 }
 function inputsTable(c){
-  const v = f => { if(!f.noUnk && c.unk?.[f.k]) return '<span class="mut">базовое</span>'; const x=c[f.k]; if(f.kind==='scen'){ const o=x&&typeof x==='object'?x:{P:x,B:x,O:x}; return SC.map(s=>esc(o[s]===''||o[s]==null?'= Б':o[s])).join(' / '); } if(f.kind==='sel') return esc((f.opts.find(o=>String(o[0])===String(x))||[,x])[1]); const y=flat1(x); return esc(y===''||y==null?'—':y); };
+  const base = f => `<span class="mut">базовое: ${esc(defText(f,c))}</span>`;
+  const v = f => { const x=c[f.k]; if(c.unk?.[f.k]) return base(f); if(f.kind==='scen'){ const o=x&&typeof x==='object'?x:{P:x,B:x,O:x}; if(num(o.B)===null) return base(f); return SC.map(s=>esc(num(o[s])===null?o.B:o[s])).join(' / '); } if(f.kind==='sel') return esc((f.opts.find(o=>String(o[0])===String(x))||[,x])[1]); const y=flat1(x); return num(y)===null ? (f.zero?'нет':base(f)) : esc(y); };
   return `<table><tbody>${FLAT.filter(f=>f.kind!=='subs' && !(f.when==='app'&&!c.app)).map(f=>`<tr><td>${esc(f.l)}</td><td>${v(f)}</td></tr>`).join('')}
-    <tr><td>Что заменяет</td><td>${c.unk?.subs?'<span class="mut">базовое</span>':(c.subs||[]).filter(s=>num(s.share)>0).map(s=>`${esc(s.name)} ${esc(s.share)}%`).join(', ')||'—'}</td></tr>
+    <tr><td>Что заменяет</td><td>${(c.subs||[]).filter(s=>num(s.share)>0).map(s=>`${esc(s.name)} ${esc(s.share)}% (${esc(s.ratio||1)} шт. за 1)`).join(', ')||'<span class="mut">не указано — замена нейтральна</span>'}</td></tr>
     <tr><td>Реклама / доработка приложения</td><td>${c.marketing?'да':'нет'} / ${c.app?'да':'нет'}</td></tr></tbody></table>`;
 }
 async function showHist(it){
@@ -849,7 +872,8 @@ document.addEventListener('input', e=>{
   if(el.dataset.k && el.type!=='radio' && el.tagName!=='SELECT'){ const k=el.dataset.k, s=el.dataset.s;
     if(s){ if(!c[k]||typeof c[k]!=='object') c[k]={P:'',B:'',O:''}; c[k][s] = el.value; } else if(el.type==='checkbox') c[k]=el.checked; else c[k]=el.value;
     state.dirty = true;
-    if(el.type==='checkbox' && k==='app') renderInputs();
+    if(el.closest('#adv')){ const n=advChanged(c); $('adv-n').textContent = 'Уже заполнены базовыми значениями'+(n?` · изменено: ${n}`:''); }
+    if(el.type==='checkbox' && (k==='app'||k==='marketing')) renderInputs();
     renderRes();
   } else if(el.dataset.sub!==undefined){ c.subs[+el.dataset.sub][el.dataset.sf] = el.value; state.dirty=true; renderRes(); }
 });
@@ -858,8 +882,7 @@ document.addEventListener('change', e=>{
   if(el.closest('#v-calc')){ const c=state.draft;
     if(el.type==='radio' && el.dataset.k){ c[el.dataset.k]=el.value; if(el.value==='new_category' && c.category!=='__new') c.category='__new'; state.dirty=true; renderInputs(); renderRes(); }
     else if(el.tagName==='SELECT' && el.dataset.k){ c[el.dataset.k]=el.value; state.dirty=true; if(el.dataset.k==='category') renderInputs(); renderRes(); }
-    else if(el.dataset.unk){ c.unk = c.unk||{}; c.unk[el.dataset.unk]=el.checked; state.dirty=true; renderInputs(); renderRes(); }
-    else if(el.dataset.fa){ c.fA=c.fA||{}; c.fA[el.dataset.fa]=el.checked; renderRes(); }
+    else if(el.dataset.fa){ c.fA=c.fA||{}; c.fA[el.dataset.fa]=el.checked; renderInputs(); renderRes(); }
   }
   if(el.id && el.id.startsWith('bf-')) renderDB();
 });
@@ -873,7 +896,6 @@ document.addEventListener('click', e=>{
   if(b.dataset.seg){ const s=b.dataset.s; if(b.dataset.seg==='calc'){ state.scen=s; state.dirty=true; renderRes(); } else if(b.dataset.seg==='list'){ state.listView=s; renderList(); } else { state.detailScen=s; renderDetail(view.slice(2)); } return; }
   if(b.id==='b-save'){ saveModal(()=>{ go('r-'+state.editing.slug,true); }); return; }
   if(b.id==='b-new'){ if(state.dirty){ modal(`<h2 id="m-title">Очистить калькулятор?</h2><p>Несохранённые данные пропадут.</p><div class="btns"><button type="button" data-m="no">Отмена</button><button type="button" class="pri" data-m="yes">Очистить</button></div>`); $('mbox').onclick=ev=>{ const x=ev.target.closest('button'); if(!x) return; closeModal(); if(x.dataset.m==='yes') resetDraft(); }; } else resetDraft(); return; }
-  if(b.id==='fillall'){ const c=state.draft; c.unk=c.unk||{}; for(const f of FLAT){ if(f.noUnk||f.kind==='sel'||f.zero) continue; if(f.when==='app'&&!c.app) continue; const v=c[f.k]; const empty = f.kind==='scen' ? num(v&&typeof v==='object'?v.B:v)===null : f.kind==='subs' ? !(c.subs||[]).some(x=>num(x.share)>0) : num(flat1(v))===null; if(empty) c.unk[f.k]=true; } state.dirty=true; renderInputs(); renderRes(); return; }
   if(b.id==='addsub'){ state.draft.subs.push({name:'',share:'',price:'',margin:'',ratio:1}); renderInputs(); return; }
   if(b.dataset.delsub!==undefined){ state.draft.subs.splice(+b.dataset.delsub,1); if(!state.draft.subs.length) state.draft.subs.push({name:'',share:'',price:'',margin:'',ratio:1}); state.dirty=true; renderInputs(); renderRes(); return; }
   const it = k => items[+b.dataset[k]];
